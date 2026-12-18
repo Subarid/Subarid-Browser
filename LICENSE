@@ -1,0 +1,85 @@
+Subarid Browser — Proprietary Freeware End-User License Agreement (EULA)
+Copyright (c) 2026 Omar KSA. All Rights Reserved.
+
+1. Ownership & Scope
+Subarid Browser (including its compiled binaries, user interface, artwork,
+trademarks, documentation, and underlying source code) is the exclusive
+proprietary property of Omar KSA ("the Developer"). The source code is closed
+and is not licensed under any open-source license.
+
+2. Grant of License
+Subject to the terms of this Agreement, the Developer grants you a limited,
+non-exclusive, non-transferable, revocable, royalty-free license to download,
+install, and use official compiled releases of Subarid Browser on Windows
+devices for personal or internal business use.
+
+3. Restrictions
+You may NOT:
+- Redistribute, repackage, sell, rent, lease, or host modified or unmodified
+  copies of Subarid Browser binaries without prior written permission from the
+  Developer (official distribution is through authorized channels such as the
+  Microsoft Store and official releases published by Omar KSA).
+- Reverse engineer, decompile, disassemble, or attempt to extract the source
+  code, cryptographic internals, or proprietary assets of Subarid Browser, except
+  to the limited extent expressly permitted by applicable law.
+- Remove, obscure, or alter any copyright, trademark, or legal notices.
+- Misrepresent modified builds or third-party forks as official Subarid Browser
+  releases.
+- Use Subarid Browser to violate applicable laws or conduct unauthorized access
+  against third-party systems or networks.
+
+4. Security Boundaries & User Responsibility
+Subarid Browser provides local privacy and security features, but no software
+can guarantee absolute protection against all threats. You are solely
+responsible for:
+- Maintaining the security and integrity of your Windows operating system;
+- Safeguarding and backing up your local Password Vault master password (which
+  cannot be recovered by the Developer if lost);
+- Your own browsing decisions, downloaded files, and any decision to proceed
+  past security or download warnings.
+
+5. Disclaimer of Warranty ("AS IS")
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, SUBARID BROWSER AND ALL
+ACCOMPANYING DOCUMENTATION ARE PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT
+WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE,
+NON-INFRINGEMENT, OR FREEDOM FROM BUGS, SECURITY VULNERABILITIES, OR DATA LOSS.
+THE ENTIRE RISK ARISING OUT OF THE USE OR PERFORMANCE OF SUBARID BROWSER
+REMAINS WITH YOU.
+
+6. Limitation of Liability
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL OMAR KSA
+BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+CONSEQUENTIAL DAMAGES WHATSOEVER (INCLUDING, WITHOUT LIMITATION, DAMAGES FOR
+LOSS OF DATA, LOSS OF PASSWORDS OR VAULT ACCESS, BUSINESS INTERRUPTION,
+FINANCIAL LOSS, SYSTEM COMPROMISE, OR SECURITY INCIDENTS) ARISING OUT OF OR IN
+ANY WAY RELATED TO THE USE OF OR INABILITY TO USE SUBARID BROWSER, EVEN IF
+ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+
+7. Third-Party Components
+Subarid Browser relies on the Microsoft Edge WebView2 Runtime provided by the
+Windows operating system, which is governed by Microsoft's own license terms.
+
+8. Severability & Entire Agreement
+If any provision of this Agreement is held invalid or unenforceable under
+applicable law, that provision shall be enforced to the maximum extent
+permissible and the remaining provisions shall remain in full force and effect.
+This Agreement constitutes the entire license agreement between you and the
+Developer regarding Subarid Browser.
+
+9. Termination & Contact
+This license terminates automatically if you breach any of its terms, upon
+which you must cease using and delete all copies of Subarid Browser. Any
+inquiries regarding licensing or permissions may be directed to:
+Omar KSA — subarid.browser@proton.me
+
+-------------------------------------------------------------------------------
+ملخص الشروط القانونية (للتوضيح باللغة العربية — النص الإنجليزي أعلاه هو المرجع القانوني المعتمد)
+-------------------------------------------------------------------------------
+جميع الحقوق محفوظة (c) 2026 Omar KSA.
+- متصفح Subarid برنامج مجاني مغلق المصدر (Proprietary Freeware)، ولا يُمنح تحت أي رخصة مفتوحة المصدر.
+- يُسمح لك بتحميل واستخدام النسخ الرسمية مجاناً للاستخدام الشخصي أو العملي الداخلي عبر القنوات المعتمدة (مثل Microsoft Store).
+- يُمنع إعادة توزيع الملفات التنفيذية أو تعديلها أو بيعها أو استضافتها دون إذن كتابي مسبق من المطوّر.
+- يُمنع إجراء الهندسة العكسية أو إزالة حقوق الملكية أو استخدام المتصفح في أي أنشطة غير قانونية.
+- يُقدَّم المتصفح «كما هو» (AS IS) دون أي ضمان للمناعة المطلقة ضد الاختراق أو فقدان البيانات، ولا يتحمل المطوّر أي مسؤولية قانونية أو تعويض عن أضرار ناتجة عن تصرفات المستخدم، أو تجاوز التحذيرات الأمنية، أو إصابة نظام التشغيل، أو فقدان كلمة مرور الخزينة المحلية.
+- في حال عدم قابلية تطبيق أي بند وفق القانون المعمول به، تظل بقية البنود سارية بالكامل.
