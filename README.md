@@ -8,6 +8,10 @@ Made by Omar KSA. Contact: `subarid.browser@proton.me`
 
 This repo is for the docs, the privacy policy and bug reports. The source code isn't here.
 
+There are no downloads here. Subarid is only available from the Microsoft Store, so please don't install copies from anywhere else.
+
+![Subarid New Tab page](images/newtab-en.png)
+
 ## Why I made it
 
 Most browsers now sync everything to the cloud, call home the moment they start, and keep a pile of processes eating RAM and GPU memory while you work or play. I wanted the opposite: a browser that keeps your data on your machine, stays quiet until you visit something, lets you cut memory and VRAM use when you need to, and keeps your passwords locked until you ask for them.
@@ -75,6 +79,10 @@ Security or privacy problems: email me at `subarid.browser@proton.me`. Please do
 المطوّر: Omar KSA. للتواصل: `subarid.browser@proton.me`
 
 هذا المستودع للوثائق وسياسة الخصوصية والبلاغات. الكود المصدري ليس هنا.
+
+لا توجد هنا ملفات للتحميل. Subarid متوفر من Microsoft Store فقط، فلا تثبّت نسخة من أي مكان آخر.
+
+![صفحة التبويب الجديد في Subarid](images/newtab-ar.png)
 
 ## لماذا صنعته
 
