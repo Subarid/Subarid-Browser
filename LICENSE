@@ -17,11 +17,14 @@ devices for personal or internal business use.
 You may NOT:
 - Redistribute, repackage, sell, rent, lease, or host modified or unmodified
   copies of Subarid Browser binaries without prior written permission from the
-  Developer (official distribution is through authorized channels such as the
-  Microsoft Store and official releases published by Omar KSA).
+  Developer (official distribution is exclusively through the Microsoft Store;
+  copies obtained from any other source are unofficial).
 - Reverse engineer, decompile, disassemble, or attempt to extract the source
   code, cryptographic internals, or proprietary assets of Subarid Browser, except
-  to the limited extent expressly permitted by applicable law.
+  (a) to the limited extent expressly permitted by applicable law, or
+  (b) good-faith security research performed on your own device that is
+  reported privately under SECURITY.md and does not publish source code or
+  proprietary assets.
 - Remove, obscure, or alter any copyright, trademark, or legal notices.
 - Misrepresent modified builds or third-party forks as official Subarid Browser
   releases.
@@ -78,8 +81,8 @@ Omar KSA — subarid.browser@proton.me
 -------------------------------------------------------------------------------
 جميع الحقوق محفوظة (c) 2026 Omar KSA.
 - متصفح Subarid برنامج مجاني مغلق المصدر (Proprietary Freeware)، ولا يُمنح تحت أي رخصة مفتوحة المصدر.
-- يُسمح لك بتحميل واستخدام النسخ الرسمية مجاناً للاستخدام الشخصي أو العملي الداخلي عبر القنوات المعتمدة (مثل Microsoft Store).
+- يُسمح لك بتحميل واستخدام النسخ الرسمية مجاناً للاستخدام الشخصي أو العملي الداخلي عبر Microsoft Store حصرياً، وأي نسخة من مصدر آخر غير رسمية.
 - يُمنع إعادة توزيع الملفات التنفيذية أو تعديلها أو بيعها أو استضافتها دون إذن كتابي مسبق من المطوّر.
-- يُمنع إجراء الهندسة العكسية أو إزالة حقوق الملكية أو استخدام المتصفح في أي أنشطة غير قانونية.
+- يُمنع إجراء الهندسة العكسية أو إزالة حقوق الملكية أو استخدام المتصفح في أي أنشطة غير قانونية، باستثناء البحث الأمني بحسن نية على جهازك الخاص مع الإبلاغ عنه بشكل خاص وفق SECURITY.md، دون نشر أي كود أو أصول مملوكة.
 - يُقدَّم المتصفح «كما هو» (AS IS) دون أي ضمان للمناعة المطلقة ضد الاختراق أو فقدان البيانات، ولا يتحمل المطوّر أي مسؤولية قانونية أو تعويض عن أضرار ناتجة عن تصرفات المستخدم، أو تجاوز التحذيرات الأمنية، أو إصابة نظام التشغيل، أو فقدان كلمة مرور الخزينة المحلية.
 - في حال عدم قابلية تطبيق أي بند وفق القانون المعمول به، تظل بقية البنود سارية بالكامل.
