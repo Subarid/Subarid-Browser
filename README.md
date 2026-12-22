@@ -1,136 +1,131 @@
 # Subarid Browser
 
-**Local-first, hardened privacy browser for Windows.**
+A privacy browser for Windows. Your data stays on your PC, and it doesn't touch the network until you open a site.
 
-Built in native C++ on a locked-down Microsoft Edge WebView2 environment — engineered for low resource overhead, silent network behavior, and disciplined local password protection.
+Version 1.2.6 · Windows 10 and 11 (x64) · Free, closed source · Microsoft Store (I'll add the link once it's published)
 
-- **Current Version:** 1.2.6
-- **Platform:** Windows 10 / Windows 11 (x64)
-- **Developer:** Omar KSA
-- **Distribution:** Closed-source freeware — Official channel: **Microsoft Store** *(Store link will be added upon publication)*
-- **Contact:** `subarid.browser@proton.me`
+Made by Omar KSA. Contact: `subarid.browser@proton.me`
 
-> **Notice:** This repository hosts public documentation, privacy guarantees, security architecture, and issue reporting for Subarid Browser. The browser source code is maintained privately and is not distributed here.
+This repo is for the docs, the privacy policy and bug reports. The source code isn't here.
 
----
+## Why I made it
 
-## Why Subarid Exists
+Most browsers now sync everything to the cloud, call home the moment they start, and keep a pile of processes eating RAM and GPU memory while you work or play. I wanted the opposite: a browser that keeps your data on your machine, stays quiet until you visit something, lets you cut memory and VRAM use when you need to, and keeps your passwords locked until you ask for them.
 
-Most modern browsers behave like cloud platforms first and browsers second: they sync profiles to remote servers, phone home on startup, run background updaters and crash uploaders, and keep dozens of heavy processes consuming RAM and VRAM while you work or game.
+Subarid is written in C++ on top of Microsoft Edge WebView2, with most of the extras switched off.
 
-Subarid takes the opposite approach. It stays strictly on your machine, stays silent on the network until you navigate somewhere, gives you direct controls to cut memory and GPU usage on demand, and treats your passwords as a locked vault rather than an always-open autofill convenience.
+## Privacy
 
----
+- Leave it idle, open a local `.html` file or a `127.0.0.1` page, and neither `Subarid.exe` nor its `msedgewebview2.exe` processes open a single outbound connection.
+- WebView2's cloud reputation checks are off (`IsReputationCheckingRequired = FALSE`). Crash reports stay on your disk and are never uploaded (`IsCustomCrashReportingEnabled = TRUE`).
+- If you turn on oDoH (Oblivious DNS-over-HTTPS), it starts with your first real lookup, not at launch.
+- Ads, trackers and popups are blocked, and WebView2 tracking prevention is set to Balanced. Third-party cookies and storage are kept separate per site. WebRTC doesn't leak your local IP, and Canvas, Audio and WebGL fingerprints change every session.
+- InPrivate windows leave no history or cookies in your main profile, and each local profile is kept apart on disk.
 
-## Key Features
+## Security checks that run on your PC
 
-### Privacy & Silent Network Design
-- **Zero Idle Outbound Connections:** Opening Subarid without browsing externally—or viewing local `.html` files and loopback (`127.0.0.1`) pages—initiates **0 outbound network connections** from both `Subarid.exe` and its child `msedgewebview2.exe` processes.
-- **Hardened WebView2 Environment:** Cloud URL/file reputation lookups are disabled (`IsReputationCheckingRequired = FALSE`) and crash reporting is isolated locally with no upload endpoint (`IsCustomCrashReportingEnabled = TRUE`).
-- **On-Demand oDoH (Oblivious DNS-over-HTTPS):** When enabled, oDoH initializes lazily on your first external domain lookup rather than connecting at startup.
-- **Built-In Tracking & Ad Defense:** Integrated ad/tracker filtering, popup blocking, WebView2 Balanced tracking prevention, third-party cookie and storage partitioning, WebRTC local-IP leak mitigation, and session-scoped Canvas/Audio/WebGL fingerprint mitigation.
-- **InPrivate & Local Profile Isolation:** Private browsing sessions do not persist history, cookies, or session data to your main local profile, and multiple local profiles remain cleanly separated on disk.
+None of these send your URLs anywhere.
 
-### On-Device Security (No Cloud Lookups)
-- **Local Phishing & Lookalike Detection:** Evaluates Punycode/homograph domains, `@` credential-deception URLs, and brand-in-subdomain spoofing locally on your PC without sending your URLs to external reputation servers.
-- **Pre-Write Download Gate:** High-risk double-extension executables (such as `invoice.pdf.exe`) pause before writing to disk and prompt for explicit confirmation with **No/Cancel** as the safe default—writing 0 bytes if declined. Path traversal and reserved Windows filenames are sanitized automatically.
-- **Hardened External Link Handling:** Command-line launch arguments validate inputs fail-closed, rejecting oversized payloads, unsafe schemes, UNC network paths, NTFS Alternate Data Streams (ADS), junctions, and out-of-scope symlinks.
+- Lookalike domains get flagged: Punycode/homograph tricks, an `@` in the address hiding the real host, and brand names stuffed into a subdomain.
+- Double-extension downloads like `invoice.pdf.exe` stop before anything is written. The dialog defaults to No, and if you say no, not a single byte hits the disk. File names are also cleaned of path traversal and reserved Windows names.
+- Links and files handed over by other programs are checked strictly. Oversized input, non-web schemes, control characters, UNC paths, NTFS alternate data streams, and junctions or symlinks that lead somewhere they shouldn't are all refused.
 
-### Vault V13 — Local Password Vault
-Subarid replaces the traditional browser password manager with an isolated local vault (`vault.db`) designed around explicit consent:
-- **Strong Local Cryptography:** Protected with **Argon2id** key derivation and a **Split-Knowledge** architecture stored exclusively on your disk.
-- **Unlock on Demand, Clear on Exit:** Credentials stay encrypted at rest, unlock only when you explicitly enter your master password, and are cleared from memory when the browser closes.
-- **Brute-Force Resistance:** Process-scoped progressive backoff (`2s -> 5s -> 15s` cap after 3 consecutive wrong passwords) sits on top of Argon2id and cannot be reset by closing and reopening the unlock prompt.
-- **Safe Migration from Other Browsers:** Built-in CSV password import validates field sizes (8 KB per-field cap to guard against malformed exports) and supports immediate local shredding of the imported CSV file so plaintext passwords do not linger on disk.
-- **Zero-Knowledge Reality:** Because nothing leaves your machine, **Omar KSA cannot recover a lost master password**. Keep a secure offline backup of your master password.
+## Password vault (V13)
 
-### Performance, Languages & Everyday Usability
-- **Resource Controls Built for Heavy Workloads & Gaming:** Fast memory reclamation when tabs close, single-active-tab suspension (`1-Tab`), VRAM reduction controls, and an audio-only mode for background streams without GPU video overhead.
-- **12 Languages with Native Arabic RTL:** Full right-to-left interface polish across menus, dialogs, settings, and security warnings.
-- **Built-In Dynamic Page Translator:** Translates modern single-page apps, dynamic tables, SVG text, open Shadow DOM, and iframes cleanly while preserving technical identifiers, model numbers, and dates.
+Subarid doesn't autofill passwords everywhere. It keeps them in a local vault, `vault.db`.
 
----
+- The vault key comes from your master password through Argon2id, and it's also sealed to this PC by Windows (DPAPI, plus the TPM if you have one). A copied vault file can't be attacked offline on another machine.
+- It only opens when you type your master password, and whatever was unlocked is wiped from memory when you close the browser.
+- After 3 wrong passwords in a row you wait 2 seconds, then 5, then 15. Closing the unlock window and opening it again doesn't reset the wait.
+- You can import a CSV exported from another browser. Each field is capped at 8 KB, and Subarid can shred the CSV right after so your passwords don't sit on disk in plain text.
+- I can't recover a lost master password. Nobody can. Keep a copy somewhere safe and offline.
 
-## Security Boundaries & Shared Responsibility
+## Performance and everyday use
 
-Subarid provides strong local defenses, but no browser is a magic shield against a compromised operating system, weak passwords, or manually bypassing security warnings. Review the full threat model and legal terms in [`SECURITY.md`](SECURITY.md) and [`LICENSE`](LICENSE).
+- Memory comes back quickly when you close tabs. 1-Tab mode suspends everything except the tab you're on, and you can lower VRAM use, which helps a lot when you're gaming.
+- Audio-only mode keeps a stream playing in the background without the video loading your GPU.
+- 12 languages, with a proper right-to-left Arabic interface.
+- The built-in translator handles single-page apps, tables that update on their own, SVG text, open Shadow DOM and iframes. It leaves model numbers, dates and technical identifiers as they are. Once you translate a page, the tab keeps translating as you browse until you pick Show original.
 
----
+## Limits
 
-## Documentation
+Subarid can't save you from malware already running on Windows, a weak master password, or clicking through a warning yourself. The details are in [SECURITY.md](SECURITY.md) and [LICENSE](LICENSE).
 
-- [Privacy Policy (`PRIVACY.md`)](PRIVACY.md) — Exact network behavior, local storage paths, and user responsibility boundaries.
-- [Security Architecture & Vulnerability Reporting (`SECURITY.md`)](SECURITY.md) — Binary hardening, threat model, explicit non-goals, and responsible disclosure.
-- [License & Legal Terms (`LICENSE`)](LICENSE) — Proprietary freeware license, warranty disclaimer (`AS IS`), and limitation of liability.
+## Docs
 
----
+- [PRIVACY.md](PRIVACY.md): what goes over the network, what stays on disk, and where my responsibility ends.
+- [SECURITY.md](SECURITY.md): how the binary is hardened, what's out of scope, and how to report a vulnerability.
+- [LICENSE](LICENSE): the license terms, the AS IS disclaimer and the liability limits.
 
-## Support & Feedback
+## Feedback
 
-- **Bug Reports & Feature Requests:** Open an issue in this repository.
-- **Privacy or Security Disclosures:** Contact **Omar KSA** directly at `subarid.browser@proton.me` (do not post unpatched security vulnerabilities in public issues).
+Bugs and ideas: open an issue here.
+
+Security or privacy problems: email me at `subarid.browser@proton.me`. Please don't post an unfixed vulnerability in a public issue.
 
 ---
 
 # متصفح Subarid
 
-**متصفح خصوصية محلي ومُقسّى لنظام Windows.**
+متصفح لـ Windows يحترم خصوصيتك. بياناتك تبقى على جهازك، ولا يتصل بالإنترنت حتى تفتح موقعاً.
 
-مبني بلغة C++ الأصلية فوق بيئة Microsoft Edge WebView2 مقفلة ومُقسّاة — صُمّم ليجمع بين خفة الاستهلاك، والصمت الشبكي التام، وحماية صارمة لكلمات المرور محلياً دون أي خوادم سحابية.
+الإصدار 1.2.6 · Windows 10 و11 (x64) · مجاني ومغلق المصدر · على Microsoft Store (أضيف الرابط بعد النشر)
 
-- **الإصدار الحالي:** 1.2.6
-- **النظام المدعوم:** Windows 10 / Windows 11 (x64)
-- **المطوّر:** Omar KSA
-- **التوزيع:** برنامج مجاني مغلق المصدر — القناة الرسمية: **Microsoft Store** *(سيُضاف الرابط الرسمي فور اعتماد المتجر)*
-- **التواصل:** `subarid.browser@proton.me`
+المطوّر: Omar KSA. للتواصل: `subarid.browser@proton.me`
 
-> **تنويه:** هذا المستودع مخصّص للشفافية والتوثيق العام وسياسة الخصوصية والأمان وتلقي الملاحظات. الكود المصدري للمتصفح محفوظ محلياً ومغلق المصدر ولا يُنشر هنا.
+هذا المستودع للوثائق وسياسة الخصوصية والبلاغات. الكود المصدري ليس هنا.
 
----
+## لماذا صنعته
 
-## لماذا Subarid؟
+أغلب المتصفحات اليوم ترفع كل شيء إلى السحابة، وتتصل بخوادمها بمجرد تشغيلها، وتترك عمليات كثيرة تأكل الذاكرة وكرت الشاشة وأنت تعمل أو تلعب. أردت العكس: متصفحاً يُبقي بياناتك عندك، ويسكت حتى تزور موقعاً، ويعطيك أدوات تخفف بها استهلاك الذاكرة وVRAM، ويقفل كلمات مرورك حتى تطلبها.
 
-أغلب المتصفحات الحديثة تعمل كمنصات سحابية تجمع بيانات الاستخدام وتفتح اتصالات في الخلفية فور تشغيلها وتستهلك الذاكرة وكرت الشاشة حتى أثناء اللعب أو العمل الثقيل. بُني **Subarid** على مبدأ معاكس تماماً: كل بياناتك تبقى على جهازك، والمتصفح لا يتصل بالشبكة إلا عندما تطلب أنت زيارة موقع، مع أدوات مباشرة لخفض استهلاك الذاكرة وVRAM، وخزينة كلمات مرور مغلقة لا تعمل بالتعبئة العشوائية.
+Subarid مكتوب بـ C++ فوق Microsoft Edge WebView2، وأغلب الإضافات الزائدة فيه مطفأة.
 
----
+## الخصوصية
 
-## أبرز المميزات
+- إذا تركته بلا تصفح، أو فتحت ملف `.html` محلياً أو صفحة على `127.0.0.1`، فلا يفتح `Subarid.exe` ولا عمليات `msedgewebview2.exe` التابعة له أي اتصال خارجي.
+- فحص السمعة السحابي في WebView2 مطفأ (`IsReputationCheckingRequired = FALSE`)، وتقارير الأعطال تبقى على قرصك ولا تُرفع لأي مكان (`IsCustomCrashReportingEnabled = TRUE`).
+- إذا فعّلت oDoH فإنه يبدأ مع أول بحث فعلي عن عنوان موقع، لا عند تشغيل المتصفح.
+- الإعلانات والمتعقبات والنوافذ المنبثقة محجوبة، ومنع التتبع في WebView2 على مستوى Balanced. كوكيز وتخزين الطرف الثالث منفصلة لكل موقع، وWebRTC لا يكشف عنوانك المحلي، وبصمات Canvas وAudio وWebGL تتغير مع كل جلسة.
+- التصفح الخاص (InPrivate) لا يترك سجلاً ولا كوكيز في ملفك الرئيسي، وكل ملف شخصي منفصل عن غيره على القرص.
 
-### الخصوصية والصمت الشبكي
-- **صفر اتصالات صادرة أثناء الخمول:** تشغيل المتصفح دون تصفح خارجي—أو فتح ملفات `.html` محلية وعنوان `127.0.0.1`—لا يفتح أي اتصال شبكي صادر من `Subarid.exe` أو من عمليات `msedgewebview2.exe` التابعة له.
-- **تقسية بيئة WebView2:** تعطيل فحص سمعة الروابط والملفات السحابي (`IsReputationCheckingRequired = FALSE`) وعزل تقارير الأعطال محلياً دون إرسالها لأي خادم (`IsCustomCrashReportingEnabled = TRUE`).
-- **خدمة oDoH عند الطلب فقط:** عند تفعيلها، لا تبدأ عند تشغيل المتصفح بل تتهيأ فقط عند أول استعلام لنطاق خارجي فعلي.
-- **حماية مدمجة من الإعلانات والتتبع:** مانع إعلانات ومتعقبات مدمج، وحجب للنوافذ المنبثقة، ومنع تتبع متوازن، وتقسيم لكوكيز وتخزين الطرف الثالث، وتقليل تسرب عنوان WebRTC المحلي وبصمة المتصفح.
-- **التصفح الخاص وعزل الملفات المحلية:** الجلسات المتخفية (`InPrivate`) لا تحفظ سجلاً أو كوكيز في ملفك الرئيسي، وتبقى الملفات الشخصية المحلية معزولة عن بعضها على القرص.
+## فحوصات أمان تعمل على جهازك
 
-### الحماية المحلية (دون إرسال روابطك لأي سحابة)
-- **كشف التصيّد والنطاقات المقلّدة محلياً:** فحص عناوين `Punycode` وخدع `@` وتقليد العلامات التجارية داخل النطاقات الفرعية محلياً بالكامل على جهازك.
-- **بوابة تأكيد قبل الكتابة للتحميلات الخطرة:** الملفات ذات الامتدادات المزدوجة (مثل `invoice.pdf.exe`) تتوقف قبل كتابة أي بايت على القرص مع رسالة تأكيد واضحة يكون الخيار الافتراضي الآمن فيها هو **لا/إلغاء** (دون كتابة أي بايت عند الرفض).
-- **تقسية استقبال الروابط الخارجية:** يرفض المتصفح مدخلات سطر الأوامر الخطرة والروابط المبالغ في طولها ومسارات الشبكة (`UNC`) وتدفقات `NTFS ADS` ونقاط التوجيه (`Junctions`) والروابط الرمزية الخارجة عن النطاق.
+لا يرسل أي منها روابطك لأي جهة.
 
-### خزينة كلمات المرور (Vault V13)
-لا يتعامل Subarid مع كلمات مرورك كحقل تعبئة مفتوح دائماً، بل كخزينة محلية معزولة داخل `vault.db`:
-- **تشفير محلي قوي:** مبنية على اشتقاق المفاتيح بخوارزمية **Argon2id** ومبدأ **المعرفة المقسّمة (Split-Knowledge)** على قرصك المحلي فقط.
-- **الفتح عند الطلب والمسح عند الإغلاق:** تبقى بياناتك مشفّرة على القرص، ولا تُفتح إلا برمزك الرئيسي حين تطلب ذلك، وتُمسح الأسرار المفتوحة من الذاكرة فور إغلاق المتصفح.
-- **مقاومة التخمين:** تأخير تصاعدي مرتبط بالعملية (`2s -> 5s -> 15s` بعد 3 محاولات خاطئة متتالية) فوق تكلفة `Argon2id`، ولا يمكن التحايل عليه بإغلاق نافذة الخزينة وإعادة فتحها.
-- **انتقال آمن من المتصفحات الأخرى:** استيراد ملفات `CSV` مع سقف آمن لحجم الحقول (`8 KB`) ودعم تمزيق ملف `CSV` الأصلي محلياً فور الاستيراد حتى لا تبقى كلمات مرورك كنص مكشوف على القرص.
-- **ملاحظة مهمة:** لأن الخزينة محلية بالكامل وبمعرفة صفرية، **لا يمكن للمطوّر استعادة كلمة المرور الرئيسية إذا فُقدت**.
+- ينبهك على النطاقات المقلّدة: خدع Punycode والحروف المتشابهة، وعلامة `@` التي تخفي العنوان الحقيقي، وأسماء العلامات التجارية المحشوة في النطاق الفرعي.
+- التحميلات ذات الامتداد المزدوج مثل `invoice.pdf.exe` تتوقف قبل كتابة أي شيء. الخيار الافتراضي «لا»، وإذا رفضت لا يُكتب ولا بايت. وينظّف المتصفح اسم الملف من محاولات الخروج من المجلد ومن الأسماء المحجوزة في Windows.
+- الروابط والملفات القادمة من برامج أخرى يفحصها بصرامة، ويرفض المدخل الطويل جداً، وأي بروتوكول غير الويب، ومحارف التحكم، ومسارات الشبكة (UNC)، وتدفقات NTFS البديلة (ADS)، ونقاط الربط والروابط الرمزية التي تشير إلى مكان لا يجب أن تشير إليه.
 
-### الأداء واللغات والاستخدام اليومي
-- **أوضاع تخفيف الموارد للألعاب والعمل الثقيل:** استرداد سريع للذاكرة عند إغلاق التبويبات، ووضع التبويب النشط الواحد (`1-Tab`)، وتقليل استهلاك `VRAM`، والوضع الصوتي لتشغيل الصوتيات في الخلفية دون إرهاق كرت الشاشة.
-- **دعم أصلي للعربية (RTL) و12 لغة:** واجهات وقوائم وتحذيرات أمنية مصممة بشكل نظيف ومتقن من اليمين إلى اليسار.
-- **مترجم مدمج للصفحات الديناميكية:** يترجم تطبيقات الويب الحديثة والجداول المتغيرة و`Shadow DOM` و`iframe` و`SVG` مع الحفاظ على أرقام الموديلات والتواريخ والأكواد التقنية كما هي.
+## خزينة كلمات المرور (V13)
 
----
+Subarid لا يملأ كلمات المرور تلقائياً في كل موقع. يحفظها في خزينة محلية اسمها `vault.db`.
 
-## حدود الحماية والمسؤولية المشتركة
-يوفر Subarid طبقات حماية محلية قوية، لكنه ليس درعاً سحرياً ضد إصابة نظام التشغيل أو كلمات المرور الضعيفة أو تجاوز التحذيرات الأمنية يدوياً. يُرجى الاطلاع على التفاصيل الكاملة في [`SECURITY.md`](SECURITY.md) و[`LICENSE`](LICENSE).
+- مفتاح الخزينة مشتق من كلمة مرورك الرئيسية بخوارزمية Argon2id، ومقفل كذلك على هذا الجهاز عبر Windows ‏(DPAPI، ومعه TPM إن وُجد). لو نُسخ ملف الخزينة فلا يمكن مهاجمته على جهاز آخر.
+- لا تُفتح إلا حين تكتب كلمة المرور الرئيسية، وكل ما فُتح يُمسح من الذاكرة عند إغلاق المتصفح.
+- بعد 3 محاولات خاطئة متتالية تنتظر ثانيتين، ثم 5، ثم 15. إغلاق نافذة الفتح وإعادة فتحها لا يلغي الانتظار.
+- تستطيع استيراد كلمات مرورك من ملف CSV صدّرته من متصفح آخر. كل حقل محدود بـ 8 KB، ويستطيع Subarid تمزيق الملف بعد الاستيراد مباشرة حتى لا تبقى كلمات مرورك مكشوفة على القرص.
+- لا أستطيع استرجاع كلمة المرور الرئيسية إذا نسيتها، ولا أحد غيري يستطيع. احفظ نسخة منها في مكان آمن خارج الجهاز.
 
-## الوثائق الرسمية
-- **سياسة الخصوصية وحدود المسؤولية:** [`PRIVACY.md`](PRIVACY.md)
-- **البنية الأمنية والإبلاغ عن الثغرات:** [`SECURITY.md`](SECURITY.md)
-- **الرخصة والشروط القانونية وإخلاء المسؤولية:** [`LICENSE`](LICENSE)
+## الأداء والاستخدام اليومي
 
-## الدعم والإبلاغ
-- **الملاحظات واقتراحات التطوير:** افتح تذكرة في قسم `Issues` بهذا المستودع.
-- **البلاغات الأمنية أو استفسارات الخصوصية:** تواصل مباشرةً مع **Omar KSA** عبر `subarid.browser@proton.me` (يُرجى عدم نشر أي ثغرة أمنية علناً).
+- الذاكرة ترجع بسرعة عند إغلاق التبويبات. وضع 1-Tab يجمّد كل التبويبات ما عدا الذي أمامك، وتستطيع تقليل استهلاك VRAM، وهذا يفرق كثيراً وقت اللعب.
+- الوضع الصوتي يُبقي البث شغالاً في الخلفية دون أن يحمّل الفيديو على كرت الشاشة.
+- 12 لغة، والواجهة العربية من اليمين لليسار كما يجب.
+- المترجم المدمج يتعامل مع تطبيقات الصفحة الواحدة، والجداول التي تتحدث وحدها، ونصوص SVG، وShadow DOM المفتوح، وiframe، ويترك أرقام الموديلات والتواريخ والرموز التقنية كما هي. وإذا ترجمت صفحة يكمل التبويب الترجمة وأنت تتنقل حتى تختار «إظهار الأصل».
+
+## حدود الحماية
+
+Subarid لا يحميك من برنامج خبيث يعمل أصلاً على Windows، ولا من كلمة مرور ضعيفة، ولا إذا تجاوزت التحذير بنفسك. التفاصيل في [SECURITY.md](SECURITY.md) و[LICENSE](LICENSE).
+
+## الوثائق
+
+- [PRIVACY.md](PRIVACY.md): ما يخرج على الشبكة، وما يبقى على القرص، وأين تنتهي مسؤوليتي.
+- [SECURITY.md](SECURITY.md): تقسية الملف التنفيذي، وما لا يغطيه المتصفح، وطريقة الإبلاغ عن ثغرة.
+- [LICENSE](LICENSE): شروط الاستخدام وإخلاء المسؤولية.
+
+## ملاحظات وبلاغات
+
+للأخطاء والاقتراحات: افتح Issue هنا.
+
+للمشاكل الأمنية أو مشاكل الخصوصية: راسلني على `subarid.browser@proton.me`، ولا تنشر ثغرة لم تُصلح بعد في Issue عام.

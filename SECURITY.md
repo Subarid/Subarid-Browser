@@ -1,78 +1,93 @@
-# Security Architecture & Vulnerability Disclosure — Subarid Browser
+# Security
 
-- **Maintainer:** Omar KSA
-- **Security Contact:** `subarid.browser@proton.me`
-- **Supported Version:** `v1.2.6` (Windows x64)
+Maintainer: Omar KSA, `subarid.browser@proton.me`
+Supported version: 1.2.6 (Windows x64)
 
-Subarid Browser is designed to be auditable from the outside—even as a closed-source binary—using standard Windows inspection tools (`dumpbin`, Process Explorer, TCPView, Wireshark, and SQLite verification).
+The source is closed, but you don't have to take my word for any of this. You can check it yourself with dumpbin, Process Explorer, TCPView, Wireshark and any SQLite browser.
 
----
+## What you can check in 1.2.6
 
-## 1. Verifiable Binary & Runtime Hardening (`v1.2.6`)
+**Binary hardening.** `dumpbin /HEADERS /LOADCONFIG` on `Subarid.exe` shows all seven:
 
-Security researchers and system administrators can independently verify the following properties on the official Release `Subarid.exe` binary:
+- `HIGHENTROPYVA` (64-bit high-entropy ASLR)
+- `DYNAMICBASE` (ASLR)
+- `NXCOMPAT` (DEP)
+- `GUARD_CF` (Control Flow Guard)
+- `CETCOMPAT` (CET shadow stack)
+- EH continuation metadata
+- `DependentLoadFlag = 0x800` (`LOAD_LIBRARY_SEARCH_SYSTEM32`), so DLLs load from System32 only, never from the app folder or Downloads
 
-- **7/7 PE Binary Mitigations (`dumpbin /HEADERS /LOADCONFIG`):**
-  - `HIGHENTROPYVA` (64-bit high-entropy ASLR)
-  - `DYNAMICBASE` (ASLR)
-  - `NXCOMPAT` (DEP)
-  - `GUARD_CF` (Control Flow Guard)
-  - `CETCOMPAT` (Intel CET Shadow Stack compatibility)
-  - `EH Continuation` metadata
-  - `DependentLoadFlag = 0x800` (`LOAD_LIBRARY_SEARCH_SYSTEM32` — prevents DLL planting/hijacking from the application or Downloads folder)
-- **Minimal, System32-Only Import Surface (`dumpbin /IMPORTS`):** `Subarid.exe` imports exactly 18 Windows System32 DLLs (`bcrypt.dll` ordered before `ncrypt.dll`), with zero third-party DLLs in its import table and zero RSDS/PDB debug symbol records or local build paths embedded in the Release binary.
-- **Silent Network Verification:** Under idle startup, loopback (`127.0.0.1`), and local `.html` viewing, both `Subarid.exe` and child `msedgewebview2.exe` processes open **0 outbound network sockets**.
-- **CLI & External Launch Hardening:** External launch arguments reject oversized payloads, malformed encodings, control characters, unsafe schemes (`javascript:`, `data:`, `vbscript:`), UNC network paths, NTFS Alternate Data Streams (ADS), junctions, and out-of-scope symlinks fail-closed.
-- **Vault V13 Security Properties:** Local encrypted SQLite database (`vault.db`) using Argon2id key derivation and split-knowledge design; explicit on-demand unlock; automatic memory wipe on browser exit; process-scoped progressive unlock backoff (`2s -> 5s -> 15s` cap after 3 consecutive failed attempts); 8 KB per-field CSV import cap and local CSV file shredding support.
-- **On-Device Web Protections:** Local phishing/homograph/brand-in-subdomain detection, pre-write confirmation gate for high-risk double-extension downloads (0 bytes written if declined), WebView2 Balanced tracking prevention, `ThirdPartyStoragePartitioning`, `PartitionedCookies`, and WebRTC local-IP leak mitigation.
+**Imports.** `dumpbin /IMPORTS` lists 18 DLLs, all from Windows System32. There are no third-party DLLs. The release build has no PDB/RSDS debug record and no local build paths.
 
----
+**Network.** Idle, on `127.0.0.1`, or with a local `.html` file open, neither `Subarid.exe` nor the `msedgewebview2.exe` processes open an outbound socket.
 
-## 2. Threat Model & Explicit Non-Goals (What Subarid Cannot Prevent)
+**Launch arguments.** Links and files passed in from other programs are refused if they're oversized, badly encoded, contain control characters, use a non-web scheme (`javascript:`, `data:`, `vbscript:` and the rest), or point to a UNC path, an NTFS alternate data stream, or a junction or symlink that leads somewhere it shouldn't. If in doubt, it refuses.
 
-Honest security engineering requires stating boundaries clearly. Subarid protects your browsing session and local vault against passive network tracking, browser telemetry, common web phishing/download tricks, and casual offline disk inspection—**it is not a magic shield against an already compromised operating system or risky user decisions.**
+**Vault.** `vault.db` is an encrypted SQLite file. Argon2id derives the key from your master password, and the result is sealed to the device with DPAPI (and the TPM when there is one). It unlocks only when you ask and is wiped from memory on exit. Three wrong passwords in a row start waits of 2, 5 and then 15 seconds, counted for the whole process. CSV import caps fields at 8 KB and can shred the source file.
 
-Explicitly **out of scope** for any user-mode browser (including Subarid):
-- **Compromised Host OS / Malware:** Active keyloggers, info-stealers, screen scrapers, rootkits, or malicious programs running under your Windows account or Administrator privileges can observe input or memory while the vault is unlocked.
-- **User-Approved Actions:** Manually clicking "Yes/Continue" past phishing or double-extension download warnings, executing untrusted downloaded binaries, or typing credentials into a fraudulent site despite warnings.
-- **Weak or Compromised Master Passwords:** Choosing a guessable master password or reusing it elsewhere weakens offline vault resistance.
-- **Upstream Engine Zero-Days:** Rendering and JavaScript execution rely on the Windows-managed Microsoft Edge WebView2 Runtime; keep Windows and WebView2 Runtime up to date.
-- **Traffic Correlation / Anonymity Against State Adversaries:** Subarid is a privacy-hardened daily browser, not an onion-routing anonymity network like Tor.
+**Web protection.** Lookalike-domain and brand-in-subdomain detection runs locally. High-risk double-extension downloads wait for your answer before anything is written (0 bytes if you say no). Balanced tracking prevention, `ThirdPartyStoragePartitioning`, `PartitionedCookies` and WebRTC local IP protection are on.
 
----
+## Out of scope
 
-## 3. Responsible Vulnerability Disclosure
+Subarid protects your browsing and your vault from passive tracking, browser telemetry, the usual phishing and download tricks, and someone poking around your disk. It can't fix a compromised system or a bad call. These are out of reach for any browser running as a normal user, Subarid included:
 
-If you discover a security vulnerability in Subarid Browser, please report it privately rather than opening a public GitHub issue:
+- Malware on your Windows account or with admin rights. A keylogger or info-stealer can see what you type, and what's in memory while the vault is open.
+- Things you approve yourself: clicking Continue past a phishing or download warning, running a file you don't trust, or typing your password into a fake site anyway.
+- A weak or reused master password. It makes an offline attack far easier.
+- Zero-days in the engine. Pages render in Microsoft's WebView2 Runtime, so keep Windows and WebView2 updated.
+- Anonymity against a state-level adversary. Subarid is a hardened everyday browser, not Tor.
 
-1. **Email:** Send details to `subarid.browser@proton.me` with the subject `[SECURITY] Subarid v1.2.6 - <short summary>`.
-2. **Include:** Affected version, step-by-step reproduction instructions, observed vs. expected behavior, and (if relevant) proof-of-concept payloads or network captures.
-3. **Response Target:** Acknowledgment within **72 hours**, followed by severity triage and coordinated fix timeline before public disclosure.
+## Reporting a vulnerability
 
-Please test only against your own local machine and isolated test profiles. Do not attempt unauthorized access against third-party services.
+Please don't open a public issue for it. Email `subarid.browser@proton.me` with the subject `[SECURITY] Subarid 1.2.6 - short summary` and include:
+
+- the version you tested
+- exact steps to reproduce
+- what happened, and what you expected
+- a proof of concept or packet capture, if you have one
+
+I'll reply within 72 hours, work out how serious it is, and agree on a fix timeline with you before anything goes public. Please test only on your own machine and test profiles, and leave other people's services alone.
 
 ---
 
-# البنية الأمنية وسياسة الإبلاغ عن الثغرات — متصفح Subarid
+# الأمان
 
-- **المطوّر:** Omar KSA
-- **بريد الأمان:** `subarid.browser@proton.me`
-- **الإصدار المدعوم:** `v1.2.6` (Windows x64)
+المطوّر: Omar KSA، ‏`subarid.browser@proton.me`
+الإصدار المدعوم: 1.2.6 ‏(Windows x64)
 
-## 1. خصائص تقسية قابلة للتحقق المستقل
-حتى بكونه مغلق المصدر، يمكن لأي باحث أمني التحقق من خصائص Subarid باستخدام أدوات فحص Windows القياسية (`dumpbin` و`TCPView` و`Wireshark`):
-- **تقسية ثنائي PE الكاملة (7/7 عبر `dumpbin /HEADERS /LOADCONFIG`):** تفعيل `HIGHENTROPYVA` و`DYNAMICBASE` و`NXCOMPAT` و`GUARD_CF` و`CETCOMPAT` و`EH Continuation` وعلم `DependentLoadFlag 0x800` لمنع حقن مكتبات DLL من خارج `System32`.
-- **سطح استيراد نظيف ومحدود (`dumpbin /IMPORTS`):** يستورد `Subarid.exe` بالضبط 18 مكتبة من `System32` فقط (`bcrypt.dll` قبل `ncrypt.dll`) دون أي مكتبات طرف ثالث في جدول استيراده، ودون أي سجلات تنقيح (`RSDS/PDB`) أو مسارات بناء محلية داخل النسخة النهائية.
-- **صمت شبكي قابل للقياس:** صفر اتصالات صادرة من `Subarid.exe` و`msedgewebview2.exe` أثناء الخمول أو فتح الملفات المحلية وعنوان `127.0.0.1`.
-- **أمان الخزينة والتحميلات وسطر الأوامر:** تشفير محلي بـ `Argon2id` مع تأخير تصاعدي مرتبط بالعملية (`2s -> 5s -> 15s` بعد 3 محاولات خاطئة متتالية) ومسح للذاكرة عند الإغلاق، ورفض مدخلات سطر الأوامر الخطرة (`UNC` و`ADS` ونقاط التوجيه والروابط الرمزية)، وإيقاف التحميلات ذات الامتدادات المزدوجة قبل كتابة أي بايت على القرص.
+الكود مغلق، لكنك لا تحتاج أن تصدّق كلامي. تستطيع التحقق بنفسك عبر dumpbin وProcess Explorer وTCPView وWireshark وأي برنامج يفتح ملفات SQLite.
 
-## 2. حدود الحماية (ما لا يمكن لأي متصفح منعه وحده)
-المتصفح طبقة دفاع قوية لكنه **ليس حماية سحرية** تغني عن وعي المستخدم وسلامة النظام. تقع الحالات التالية خارج نطاق حماية أي متصفح يعمل في وضع المستخدم:
-- **إصابة نظام Windows نفسه:** وجود برمجيات خبيثة أو مسجلات ضغطات مفاتيح أو برامج سرقة بيانات على الجهاز تمنح المهاجم قدرة قراءة ما تكتبه أثناء فتح الخزينة.
-- **قرارات المستخدم المباشرة:** تجاوز تحذيرات التصيّد أو التحميلات الخطرة يدوياً، أو تشغيل ملفات تنفيذية غير موثوقة.
-- **كلمة المرور الضعيفة:** اختيار كلمة مرور رئيسية سهلة التخمين للخزينة.
-- **ثغرات محرك العرض العلوي:** يعتمد عرض الصفحات على `Microsoft Edge WebView2 Runtime`، لذا يجب إبقاء تحديثات Windows مفعّلة دائماً.
-- **إخفاء الهوية عبر الشبكات المعقدة:** Subarid متصفح خصوصية يومي مُقسّى وليس شبكة توجيه مجهولة الهوية مثل Tor.
+## ما تستطيع التحقق منه في 1.2.6
 
-## 3. الإبلاغ المسؤول عن الثغرات
-عند اكتشاف أي ثغرة أمنية، يُرجى عدم نشرها علناً في قسم `Issues`، وإرسال تقرير خاص إلى `subarid.browser@proton.me` بالعنوان `[SECURITY] Subarid v1.2.6 - <ملخص قصير>` يتضمن الإصدار وخطوات إعادة الإنتاج الدقيقة. نلتزم بتأكيد الاستلام خلال **72 ساعة** والتنسيق لإصلاح الثغرة قبل أي إفصاح علني. يُرجى قصر جميع الاختبارات على جهازك المحلي وملفات اختبار معزولة فقط دون استهداف أي جهات خارجية.
+**تقسية الملف التنفيذي.** يُظهر `dumpbin /HEADERS /LOADCONFIG` على `Subarid.exe` الحمايات السبع كلها: `HIGHENTROPYVA` و`DYNAMICBASE` و`NXCOMPAT` و`GUARD_CF` و`CETCOMPAT` وEH Continuation، و`DependentLoadFlag = 0x800` الذي يجعل مكتبات DLL تُحمَّل من System32 فقط، لا من مجلد البرنامج ولا من التنزيلات.
+
+**المكتبات.** يُظهر `dumpbin /IMPORTS` ثماني عشرة مكتبة، كلها من System32 في Windows، ولا توجد أي مكتبة من طرف ثالث. نسخة الإصدار لا تحتوي سجل تنقيح PDB/RSDS ولا أي مسار من جهاز البناء.
+
+**الشبكة.** وهو خامل، أو على `127.0.0.1`، أو مع ملف `.html` محلي، لا يفتح `Subarid.exe` ولا عمليات `msedgewebview2.exe` أي اتصال خارجي.
+
+**مدخلات التشغيل.** الروابط والملفات القادمة من برامج أخرى تُرفض إذا كانت طويلة جداً، أو ترميزها معطوب، أو فيها محارف تحكم، أو ببروتوكول غير الويب (`javascript:` و`data:` و`vbscript:` وغيرها)، أو تشير إلى مسار شبكة UNC، أو تدفق NTFS بديل (ADS)، أو نقطة ربط أو رابط رمزي يقود إلى مكان لا يجب أن يقود إليه. وإذا شكّ المتصفح في شيء رفضه.
+
+**الخزينة.** `vault.db` ملف SQLite مشفر. يشتق Argon2id المفتاح من كلمة مرورك الرئيسية، ثم يُقفل الناتج على الجهاز عبر DPAPI (ومعه TPM إن وُجد). لا تُفتح إلا حين تطلب، وتُمسح من الذاكرة عند الإغلاق. ثلاث محاولات خاطئة متتالية تبدأ انتظاراً مدته 2 ثم 5 ثم 15 ثانية، محسوباً على مستوى العملية كلها. واستيراد CSV يحد كل حقل بـ 8 KB ويستطيع تمزيق الملف الأصلي.
+
+**حماية التصفح.** كشف النطاقات المقلّدة والعلامات التجارية في النطاق الفرعي يعمل محلياً. التحميلات ذات الامتداد المزدوج تنتظر موافقتك قبل كتابة أي شيء (صفر بايت إذا رفضت). ومنع التتبع على مستوى Balanced و`ThirdPartyStoragePartitioning` و`PartitionedCookies` وحماية العنوان المحلي في WebRTC كلها مفعّلة.
+
+## ما لا يغطيه المتصفح
+
+Subarid يحمي تصفحك وخزينتك من التتبع، ومن القياس عن بُعد، ومن خدع التصيّد والتحميل المعروفة، ومن شخص يفتّش في قرصك. لكنه لا يصلح نظاماً مخترقاً ولا قراراً خاطئاً. هذه الحالات خارج قدرة أي متصفح يعمل بصلاحيات مستخدم عادي، ومنها Subarid:
+
+- برنامج خبيث على حسابك في Windows أو بصلاحيات المدير. مسجّل ضغطات المفاتيح أو برنامج سرقة البيانات يرى ما تكتبه، ويرى ما في الذاكرة والخزينة مفتوحة.
+- ما توافق عليه بنفسك: الضغط على «متابعة» رغم تحذير تصيّد أو تحميل، أو تشغيل ملف لا تثق به، أو كتابة كلمة مرورك في موقع مزيف رغم التحذير.
+- كلمة مرور رئيسية ضعيفة أو مكررة، فهي تسهّل الهجوم على الخزينة كثيراً.
+- ثغرات غير معروفة في محرك العرض. الصفحات تُعرض عبر WebView2 Runtime من مايكروسوفت، فأبقِ Windows وWebView2 محدّثين.
+- إخفاء الهوية أمام جهات بحجم دول. Subarid متصفح يومي مقوّى، وليس Tor.
+
+## الإبلاغ عن ثغرة
+
+لا تفتح Issue عاماً لها. راسلني على `subarid.browser@proton.me` بعنوان `[SECURITY] Subarid 1.2.6 - ملخص قصير`، واذكر:
+
+- الإصدار الذي جرّبت عليه
+- خطوات إعادة المشكلة بالضبط
+- ما حدث، وما كنت تتوقعه
+- إثبات المفهوم أو التقاط الشبكة إن وُجد
+
+أرد خلال 72 ساعة، وأقيّم خطورة المشكلة، ونتفق على موعد الإصلاح قبل أي نشر علني. وأرجو أن تختبر على جهازك وملفات اختبار خاصة بك فقط، دون المساس بخدمات أي أحد آخر.

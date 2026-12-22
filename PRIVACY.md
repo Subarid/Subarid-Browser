@@ -1,155 +1,127 @@
-# Privacy Policy — Subarid Browser
+# Subarid privacy policy
 
-- **Effective Date:** December 18, 2026
-- **Applies To:** Subarid Browser for Windows (v1.2.6 and later)
-- **Developer:** Omar KSA
-- **Contact:** `subarid.browser@proton.me`
+Effective: December 22, 2026
+Covers: Subarid Browser for Windows, version 1.2.6 and later
+Developer: Omar KSA, `subarid.browser@proton.me`
 
-Subarid Browser does not collect, store, sell, or transmit your personal data. There are no user accounts, no cloud synchronization servers, no analytics pipelines, and no telemetry endpoints operated by the developer.
+Short version: I don't collect anything. There are no accounts, no cloud sync, no analytics and no telemetry server. Your data stays on your PC.
 
-This policy explains what stays on your device, what network connections Subarid makes when you browse, where the boundary sits between Subarid and third-party components, and what remains the user's responsibility.
+## What I don't collect
 
----
+Nothing about you reaches me: not your history, bookmarks, tabs, downloads, searches, form entries, passwords or vault contents, device IDs, IP address, usage stats or crash reports. I don't have any of it, so I can't share it or sell it.
 
-## 1. Information We Do Not Collect
+## What goes over the network
 
-Subarid does not collect or transmit any of the following:
-- Browsing history, bookmarks, open tabs, or download lists
-- Search queries or form inputs
-- Passwords or vault contents
-- Device identifiers, IP addresses, or hardware fingerprints
-- Usage metrics, diagnostics, or automated crash reports
+- When it's idle, it's silent. Starting Subarid without opening a website, or viewing local `.html` files or `127.0.0.1` pages, makes no outbound connections from `Subarid.exe` or its `msedgewebview2.exe` processes.
+- WebView2's cloud reputation lookups are off (`IsReputationCheckingRequired = FALSE`). Crash reports stay local and have nowhere to upload to (`IsCustomCrashReportingEnabled = TRUE`).
+- If you turn on oDoH (Oblivious DNS-over-HTTPS), nothing happens until your first real lookup. Then Subarid fetches the target's HPKE config from `odoh.cloudflare-dns.com` and sends encrypted RFC 9230 queries through the relay `odoh-relay.edgecompute.app`. The target never sees your IP, and the relay never sees what you looked up. You can change both under Settings > Privacy > Advanced.
+- When you open a site or search, the request goes straight to that site or search engine, and their privacy policies apply.
+- Translation runs only when you choose it. The page text goes to `translate.googleapis.com`, and that tab keeps translating the pages you open in it until you pick Show original. Translating a selection works the same way, only when you ask.
+- The Support Subarid link (New Tab page, Settings, main menu) opens my PayPal payment page, and only if you click it. Subarid sends nothing to PayPal on its own. If you do pay, that happens on PayPal's site under PayPal's privacy policy.
 
-Because the developer collects no personal data, none is shared with advertisers, data brokers, or third parties.
+## What's stored on your PC
 
----
+Everything lives in `%LOCALAPPDATA%\Subarid`, or in the app's own package data folder if you installed from the Microsoft Store.
 
-## 2. Network Behavior & Transparency
+- Passwords: an encrypted SQLite file, `vault.db`. The key comes from your master password through Argon2id and is also sealed to this PC with Windows DPAPI (plus the TPM if you have one). It opens only when you unlock it, and unlocked data is wiped from memory when you close the browser. After 3 wrong passwords in a row you wait 2, then 5, then 15 seconds. CSV imports cap each field at 8 KB, and Subarid can overwrite (shred) the source CSV right after the import.
+- Bookmarks, settings, profiles and history: local database and config files, nowhere else.
+- InPrivate: nothing from a private window stays in your main profile after you close it.
 
-Subarid is engineered to stay silent on the network until you explicitly ask it to connect:
+## Protection that runs locally
 
-- **Zero Idle Outbound Connections:** Starting Subarid without navigating externally—or viewing local `.html` files and loopback (`127.0.0.1`) pages—initiates zero outbound network connections from both `Subarid.exe` and its child `msedgewebview2.exe` processes.
-- **Hardened WebView2 Settings:** Subarid explicitly disables cloud URL/file reputation lookups (`IsReputationCheckingRequired = FALSE`) and isolates crash reporting locally (`IsCustomCrashReportingEnabled = TRUE`, with no upload destination).
-- **Oblivious DNS-over-HTTPS (oDoH):** When enabled, oDoH initializes lazily only upon your first external domain request—fetching the target HPKE configuration from `odoh.cloudflare-dns.com` and forwarding encrypted RFC 9230 DNS queries through the default oDoH relay `odoh-relay.edgecompute.app` (so the target never sees your IP address and the relay never sees your plaintext query). Both endpoints are configurable under Settings -> Privacy -> Advanced. It never connects eagerly at startup.
-- **Websites, Search & User-Initiated Features:** When you visit a website, run a search, or manually trigger an online feature—such as page or selection translation (when you choose Translate, the page's text is sent to `translate.googleapis.com`, and that tab keeps translating the pages you open in it until you choose Show original)—your browser sends only the request required to complete that action directly to the chosen service. Those external services are governed by their own privacy policies.
-- **Optional Support Link:** The "Support Subarid" link (New Tab page, Settings, main menu) opens the developer's PayPal payment page only when you click it. Subarid sends nothing to PayPal on its own; any payment happens on PayPal's site under PayPal's own privacy policy.
+- Lookalike domains (Punycode/homograph, brand names in subdomains) and risky double-extension downloads are checked on your PC. No URL is sent out to be checked.
+- Ad and tracker filtering, popup blocking, Balanced tracking prevention, third-party cookie and storage partitioning (`ThirdPartyStoragePartitioning`, `PartitionedCookies`), WebRTC local IP protection and per-session Canvas/Audio/WebGL fingerprint noise all run locally too.
 
----
+## Microsoft's part
 
-## 3. Data Stored Locally on Your Device
+Subarid runs on the Microsoft Edge WebView2 Runtime that comes with Windows, and it's distributed through the Microsoft Store. I've turned off telemetry and reputation lookups inside Subarid, but Windows itself, WebView2 Runtime updates and the Store are run by Microsoft under Microsoft's own privacy statement.
 
-All persistent browser data is stored strictly on your Windows machine inside your local user data directory (`%LOCALAPPDATA%\Subarid`, or the equivalent Windows package local data folder when installed via Microsoft Store):
+## Deleting your data
 
-- **Password Vault (V13):** Credentials are stored locally in an encrypted SQLite database (`vault.db`) protected with Argon2id key derivation and a split-knowledge architecture. The vault unlocks only on explicit demand, enforces progressive unlock backoff (`2s -> 5s -> 15s` after 3 consecutive failed attempts), and clears unlocked secrets from memory when the browser closes. When importing passwords from a CSV file, Subarid enforces an 8 KB per-field limit and supports immediate local overwriting (shredding) of the source CSV file after import.
-- **Browser Data:** Bookmarks, settings, local profiles, and local browsing history remain solely on your disk in local database and configuration files.
-- **InPrivate Sessions:** Private browsing sessions are isolated and do not persist history, cookies, or session data to your main profile after closing.
+You can clear browsing data, remove vault entries or reset settings from inside Subarid. To remove everything, close Subarid, uninstall it from Windows Settings, and delete `%LOCALAPPDATA%\Subarid` if it's still there.
 
----
+## What I can't protect you from
 
-## 4. On-Device Security & Tracking Protections
+No browser makes you immune to everything. Subarid is provided AS IS, with no promise that it will stop every attack. I'm not responsible for loss or damage that comes from:
 
-Subarid's built-in security mechanisms run entirely on your device without querying external cloud services:
+- going past a phishing, lookalike-domain or download warning, or typing sensitive details into a site you don't trust;
+- malware, keyloggers, info-stealers, remote access tools or an admin-level compromise already on your Windows;
+- a weak, reused, shared or forgotten master password (the vault is local only, so I can't recover it);
+- files you download and run, sites you visit, or tampering on your network outside encrypted connections.
 
-- **Phishing & Download Checks:** Detection of homograph/Punycode domains, lookalike brand impersonation (including brand-in-subdomain patterns), and pre-write confirmation prompts for high-risk double-extension downloads are evaluated locally.
-- **Tracking & Fingerprint Defenses:** Built-in ad/tracker filtering, popup blocking, WebView2 Balanced tracking prevention, third-party cookie and storage partitioning (`ThirdPartyStoragePartitioning` and `PartitionedCookies`), WebRTC local-IP leak mitigation, and session-scoped Canvas/Audio/WebGL fingerprint mitigation operate locally.
+The full warranty disclaimer and liability terms are in [LICENSE](LICENSE).
 
----
+## Children
 
-## 5. System & Third-Party Boundaries
+Subarid doesn't collect personal information from anyone, children under 13 included (or whatever the age of digital consent is where you live).
 
-Subarid runs on top of the Microsoft Edge WebView2 Runtime provided by Windows and is distributed officially through the Microsoft Store. While Subarid hardens its own browser environment to eliminate telemetry and cloud reputation lookups, Windows, WebView2 Runtime updates, and Microsoft Store installation/platform services are operated independently by Microsoft under Microsoft's own privacy statement.
+## Changes
 
----
+If a future version changes what data is handled or what connects to the network, I'll update this file before that version ships and change the date at the top.
 
-## 6. Your Control & Data Deletion
-
-Because all data lives exclusively on your computer, you have complete physical control over it:
-- You can clear browsing data, remove vault entries, or reset settings directly inside Subarid.
-- To erase all Subarid data permanently, close the browser and either uninstall Subarid via Windows Settings (for Microsoft Store installs) and/or delete `%LOCALAPPDATA%\Subarid`.
+Questions: Omar KSA, `subarid.browser@proton.me`
 
 ---
 
-## 7. Security Limitations & User Responsibility
+# سياسة الخصوصية في متصفح Subarid
 
-Subarid Browser implements strong local security and privacy defenses, but **no browser or software can guarantee absolute immunity** against all cyber threats. Security is a shared responsibility, and Subarid is provided on an **"AS IS"** basis without warranties of complete protection against compromise.
+تاريخ السريان: 22 ديسمبر 2026
+تشمل: متصفح Subarid لـ Windows، الإصدار 1.2.6 وما بعده
+المطوّر: Omar KSA، ‏`subarid.browser@proton.me`
 
-The developer (**Omar KSA**) is not responsible for data loss, unauthorized access, or security incidents resulting from user actions or factors outside Subarid's control, including:
-- **Bypassing Security Warnings:** Choosing to proceed past phishing, homograph, or high-risk double-extension download warnings, or voluntarily entering sensitive information on untrusted websites (social engineering).
-- **Compromised Operating System:** Malware, keyloggers, info-stealers, remote access tools, or administrative-level compromises already present on the user's Windows device.
-- **Vault Master Password Management:** Choosing a weak or reused master password, exposing it to others, or losing it. Because the Password Vault is strictly local and zero-knowledge, **lost master passwords cannot be recovered** by the developer.
-- **Third-Party Content & Downloads:** Files downloaded and executed by the user, third-party websites visited, or local network/ISP tampering outside encrypted channels.
+باختصار: لا أجمع أي شيء. لا حسابات، ولا مزامنة سحابية، ولا أدوات تحليل، ولا خادم قياس. بياناتك تبقى على جهازك.
 
-For full warranty disclaimers and limitation of liability terms, refer to the `LICENSE` file in this repository.
+## ما لا أجمعه
 
----
+لا يصلني منك شيء: لا سجل التصفح، ولا المفضلة، ولا التبويبات، ولا التنزيلات، ولا ما تبحث عنه، ولا ما تكتبه في النماذج، ولا كلمات المرور أو محتوى الخزينة، ولا معرّفات الجهاز، ولا عنوان IP، ولا إحصاءات الاستخدام، ولا تقارير الأعطال. ليس عندي شيء من هذا، فلا أستطيع مشاركته ولا بيعه.
 
-## 8. Children's Privacy
+## ما يخرج على الشبكة
 
-Subarid does not collect personal information from anyone, including children under the age of 13 (or the applicable age of digital consent in your jurisdiction).
+- وهو خامل لا يتصل بشيء. تشغيل Subarid دون فتح موقع، أو فتح ملفات `.html` محلية أو صفحات على `127.0.0.1`، لا يفتح أي اتصال خارجي من `Subarid.exe` ولا من عمليات `msedgewebview2.exe` التابعة له.
+- فحص السمعة السحابي في WebView2 مطفأ (`IsReputationCheckingRequired = FALSE`)، وتقارير الأعطال تبقى على جهازك ولا يوجد مكان ترفع إليه (`IsCustomCrashReportingEnabled = TRUE`).
+- إذا فعّلت oDoH فلا يعمل شيء حتى أول بحث فعلي عن عنوان موقع. عندها يجلب Subarid إعدادات التشفير من `odoh.cloudflare-dns.com` ويرسل استعلامات DNS مشفرة (RFC 9230) عبر المرحّل `odoh-relay.edgecompute.app`. الخادم الهدف لا يرى عنوان IP الخاص بك، والمرحّل لا يرى ما تبحث عنه. وتستطيع تغيير العنوانين من الإعدادات > الخصوصية > خيارات متقدمة.
+- حين تفتح موقعاً أو تبحث، يذهب الطلب مباشرة إلى ذلك الموقع أو محرك البحث، وتنطبق عليه سياسة خصوصيته.
+- الترجمة لا تعمل إلا حين تختارها. يُرسل نص الصفحة إلى `translate.googleapis.com`، ويكمل التبويب ترجمة الصفحات التي تفتحها فيه حتى تختار «إظهار الأصل». وترجمة النص المحدد مثلها، لا تعمل إلا حين تطلبها.
+- رابط «ادعم Subarid» في صفحة التبويب الجديد والإعدادات والقائمة يفتح صفحة الدفع الخاصة بي في PayPal، ولا يفتحها إلا إذا ضغطته. Subarid لا يرسل إلى PayPal أي شيء من نفسه، وإذا دفعت فالدفع يحدث في موقع PayPal وتحت سياسة خصوصيته.
 
----
+## ما يُحفظ على جهازك
 
-## 9. Policy Updates & Contact
+كل شيء في `%LOCALAPPDATA%\Subarid`، أو في مجلد بيانات الحزمة الخاص بالتطبيق إذا ثبّته من Microsoft Store.
 
-If future versions introduce any feature that changes how data or network connections are handled, this document will be updated in this repository before that release ships, with a revised effective date at the top.
+- كلمات المرور: ملف SQLite مشفر اسمه `vault.db`. المفتاح مشتق من كلمة مرورك الرئيسية بخوارزمية Argon2id، ومقفل أيضاً على هذا الجهاز عبر DPAPI في Windows (ومعه TPM إن وُجد). لا تُفتح الخزينة إلا حين تفتحها أنت، وما فُتح منها يُمسح من الذاكرة عند إغلاق المتصفح. بعد 3 محاولات خاطئة متتالية تنتظر ثانيتين، ثم 5، ثم 15 ثانية. وعند الاستيراد من CSV يكون كل حقل بحد أقصى 8 KB، ويستطيع Subarid الكتابة فوق ملف CSV الأصلي (تمزيقه) بعد الاستيراد مباشرة.
+- المفضلة والإعدادات والملفات الشخصية والسجل: في قواعد بيانات وملفات إعدادات على جهازك، ولا مكان غيره.
+- التصفح الخاص (InPrivate): لا يبقى شيء من النافذة الخاصة في ملفك الرئيسي بعد إغلاقها.
 
-For privacy questions, technical verification inquiries, or security disclosures, contact:
-- **Omar KSA** — `subarid.browser@proton.me`
+## حماية تعمل على جهازك
 
----
+- فحص النطاقات المقلّدة (Punycode والحروف المتشابهة، والعلامات التجارية في النطاق الفرعي) والتحميلات الخطرة ذات الامتداد المزدوج يعمل على جهازك، ولا يُرسل أي رابط للفحص.
+- حجب الإعلانات والمتعقبات والنوافذ المنبثقة، ومنع التتبع على مستوى Balanced، وفصل كوكيز وتخزين الطرف الثالث (`ThirdPartyStoragePartitioning` و`PartitionedCookies`)، وحماية عنوانك المحلي في WebRTC، وتغيير بصمات Canvas وAudio وWebGL مع كل جلسة، كلها تعمل محلياً أيضاً.
 
-# سياسة الخصوصية — متصفح Subarid
+## دور مايكروسوفت
 
-- **تاريخ السريان:** 18 ديسمبر 2026
-- **النطاق:** متصفح Subarid لنظام Windows (الإصدار 1.2.6 وما بعده)
-- **المطوّر:** Omar KSA
-- **التواصل:** `subarid.browser@proton.me`
+يعمل Subarid على Microsoft Edge WebView2 Runtime الموجود مع Windows، ويُوزَّع عبر Microsoft Store. أطفأت القياس وفحص السمعة داخل Subarid، لكن Windows نفسه وتحديثات WebView2 Runtime والمتجر تديرها مايكروسوفت تحت بيان الخصوصية الخاص بها.
 
-لا يجمع متصفح **Subarid** بياناتك الشخصية ولا يخزّنها على خوادم خارجية ولا يبيعها أو يشاركها مع أي جهة. لا توجد حسابات مستخدمين، ولا مزامنة سحابية، ولا أدوات تحليل استخدام أو تتبع مدمجة في المتصفح.
+## حذف بياناتك
 
-توضح هذه السياسة بوضوح ما يبقى على جهازك، وما يجري على الشبكة عند التصفح، والحدود التقنية الفاصلة بين المتصفح ومكونات نظام التشغيل، ومسؤولية المستخدم.
+تستطيع مسح بيانات التصفح، أو حذف عناصر من الخزينة، أو إعادة ضبط الإعدادات من داخل Subarid. ولحذف كل شيء: أغلق Subarid، وأزل تثبيته من إعدادات Windows، واحذف `%LOCALAPPDATA%\Subarid` إن بقي موجوداً.
 
-## 1. البيانات التي لا نجمعها
-لا يجمع Subarid ولا يرسل أياً من الآتي: سجل التصفح، الإشارات المرجعية، التبويبات، التنزيلات، استعلامات البحث، محتويات الخزينة أو كلمات المرور، معرّفات الجهاز، أو تقارير الأعطال التلقائية.
+## ما لا أستطيع حمايتك منه
 
-## 2. السلوك الشبكي والشفافية
-- **صفر اتصالات صادرة في الخمول:** تشغيل Subarid دون زيارة مواقع خارجية—أو فتح ملفات `.html` محلية وعنوان `127.0.0.1`—لا ينشئ أي اتصال شبكي صادر من `Subarid.exe` أو من عمليات `msedgewebview2.exe` التابعة له.
-- **تقسية بيئة WebView2:** يعطّل المتصفح صراحةً فحص سمعة الروابط والملفات السحابي (`IsReputationCheckingRequired = FALSE`) ويعزل تقارير الأعطال محلياً دون إرسالها لأي خادم (`IsCustomCrashReportingEnabled = TRUE`).
-- **خدمة oDoH عند الطلب فقط:** عند تفعيلها، لا تتهيأ `oDoH` عند تشغيل المتصفح، بل تبدأ فقط عند أول استعلام لنطاق خارجي فعلي؛ حيث تجلب إعدادات التشفير من `odoh.cloudflare-dns.com` وتُمرّر استعلامات DNS المشفّرة (`RFC 9230`) عبر مرحّل `odoh-relay.edgecompute.app` الافتراضي (بحيث لا يرى الهدف عنوان IP الخاص بك، ولا يرى المرحّل نص الاستعلام)، وكلا العنوانين قابل للتخصيص من «الإعدادات — الخصوصية — خيارات متقدمة».
-- **المواقع والخدمات الخارجية والميزات اليدوية:** عند زيارتك لموقع أو استخدام محرك بحث أو تشغيل ميزة تتطلب اتصالاً بالإنترنت يدوياً—مثل ترجمة الصفحة أو النص المحدد (عند اختيارك ترجمة الصفحة يُرسل نصها إلى `translate.googleapis.com`، ويواصل التبويب ترجمة الصفحات التي تفتحها فيه حتى تختار إظهار الأصل)—يرسل المتصفح الطلب اللازم لتنفيذ ذلك الإجراء مباشرةً إلى الجهة المختارة، وتخضع تلك الخدمات لسياسات الخصوصية الخاصة بها.
-- **رابط الدعم الاختياري:** رابط «ادعم Subarid» في صفحة التبويب الجديد والإعدادات والقائمة يفتح صفحة الدفع في PayPal فقط حين تضغطه، ولا يرسل Subarid أي شيء إلى PayPal من تلقاء نفسه؛ وأي دفع يتم داخل موقع PayPal ويخضع لسياسة الخصوصية الخاصة به.
+لا يوجد متصفح يحميك من كل شيء. Subarid مقدَّم «كما هو» (AS IS)، دون وعد بأنه يوقف كل هجوم. ولست مسؤولاً عن خسارة أو ضرر سببه:
 
-## 3. البيانات المخزنة محلياً على جهازك
-تُحفظ بياناتك حصراً على قرصك المحلي داخل مجلد بيانات المستخدم (`%LOCALAPPDATA%\Subarid`، أو مجلد البيانات المحلي المعادل لحزمة التطبيق عند التثبيت من Microsoft Store):
-- **خزينة كلمات المرور (V13):** تُشفَّر محلياً داخل `vault.db` باستخدام خوارزمية `Argon2id` ومبدأ المعرفة المقسّمة، ولا تُفتح إلا عند طلبك الصريح، وتطبّق تأخيراً تصاعدياً عند تكرار كلمة المرور الخاطئة (`2s -> 5s -> 15s` بعد 3 محاولات خاطئة متتالية)، وتُمسح البيانات المفتوحة من الذاكرة فور إغلاق المتصفح. كما يطبّق المتصفح سقف `8 KB` لكل حقل عند استيراد `CSV` ويدعم تمزيق الملف المصدر محلياً فور الاستيراد.
-- **بيانات المتصفح:** الإشارات المرجعية والإعدادات والملفات الشخصية والسجل المحلي تبقى على قرصك فقط داخل قواعد البيانات وملفات الإعدادات المحلية.
-- **جلسات التصفح الخاص (`InPrivate`):** الجلسات المتخفية معزولة ولا تحفظ سجلاً أو كوكيز أو بيانات جلسة في ملفك الرئيسي بعد إغلاقها.
+- تجاوزك لتحذير تصيّد أو نطاق مقلّد أو تحميل خطر، أو إدخالك بيانات حساسة في موقع لا تثق به؛
+- برنامج خبيث، أو مسجّل ضغطات مفاتيح، أو برنامج سرقة بيانات، أو أداة تحكم عن بُعد، أو اختراق بصلاحيات المدير موجود أصلاً على Windows عندك؛
+- كلمة مرور رئيسية ضعيفة أو مكررة أو مشاركة أو منسية (الخزينة محلية فقط، فلا أستطيع استرجاعها)؛
+- ملفات حمّلتها وشغّلتها، أو مواقع زرتها، أو عبث في شبكتك خارج الاتصالات المشفرة.
 
-## 4. الحماية المحلية ومكافحة التتبع على الجهاز
-تعمل آليات الحماية المدمجة في Subarid محلياً 100% دون إرسال روابطك أو ملفاتك لأي سحابة:
-- **فحص التصيّد والتحميلات:** رصد نطاقات `Punycode` وتقليد العلامات التجارية (بما فيها النطاقات الفرعية)، وإيقاف التحميلات ذات الامتدادات المزدوجة بطلب تأكيد قبل الكتابة على القرص.
-- **مكافحة التتبع والبصمة:** حجب الإعلانات والمتعقبات والنوافذ المنبثقة، ومنع التتبع المتوازن، وتقسيم كوكيز وتخزين الطرف الثالث (`ThirdPartyStoragePartitioning` و`PartitionedCookies`)، وتقليل تسرب عنوان WebRTC المحلي وبصمة Canvas وAudio وWebGL لكل جلسة.
+نص إخلاء الضمان وحدود المسؤولية كاملاً في [LICENSE](LICENSE).
 
-## 5. حدود نظام التشغيل والمكونات الخارجية
-يعتمد Subarid على بيئة `Microsoft Edge WebView2 Runtime` المدمجة في ويندوز ويُوزَّع رسمياً عبر متجر مايكروسوفت (`Microsoft Store`). وبينما يعطّل Subarid القياسات عن بُعد وفحص السمعة السحابي داخل بيئته الخاصة، فإن نظام Windows وتحديثات WebView2 Runtime وخدمات متجر مايكروسوفت تُدار بشكل مستقل من قِبل مايكروسوفت وتخضع لبيان الخصوصية الخاص بها.
+## الأطفال
 
-## 6. التحكم الكامل وحذف البيانات
-يمكنك مسح بيانات التصفح أو الخزينة من داخل الإعدادات في أي وقت. ولحذف جميع بيانات المتصفح نهائياً من جهازك، أغلق Subarid ثم أزل تثبيته من إعدادات Windows (لنسخة Microsoft Store) و/أو احذف المجلد `%LOCALAPPDATA%\Subarid`.
+Subarid لا يجمع معلومات شخصية من أي أحد، والأطفال دون 13 سنة من ضمنهم (أو سن الموافقة الرقمية في بلدك).
 
-## 7. حدود الحماية ومسؤولية المستخدم وإخلاء المسؤولية
-يطبّق متصفح **Subarid** طبقات حماية وخصوصية محلية متقدمة، إلا أنه **لا يوجد متصفح أو برنامج يمنح مناعة مطلقة أو «حماية سحرية»** ضد جميع التهديدات السيبرانية. الأمان مسؤولية مشتركة، ويُقدَّم المتصفح **«كما هو» (AS IS)** دون أي ضمان لعدم التعرض للاختراق في جميع الظروف.
+## التغييرات
 
-لا يتحمّل المطوّر (**Omar KSA**) أي مسؤولية عن فقدان البيانات أو الاختراقات الناتجة عن تصرفات المستخدم أو عوامل خارجة عن نطاق المتصفح، ويشمل ذلك على سبيل المثال لا الحصر:
-- **تجاوز التحذيرات الأمنية:** اختيار المتابعة رغم تحذيرات التصيّد أو النطاقات المقلّدة أو التحميلات ذات الامتدادات المزدوجة، أو إدخال بيانات حساسة طوعاً في مواقع غير موثوقة (الهندسة الاجتماعية).
-- **إصابة نظام التشغيل:** وجود برمجيات خبيثة أو مسجلات ضغطات مفاتيح (Keyloggers) أو سرّاق بيانات أو اختراق على مستوى نظام Windows نفسه.
-- **إدارة كلمة مرور الخزينة:** اختيار كلمة مرور رئيسية ضعيفة أو مشاركتها أو نسيانها؛ ونظراً لأن الخزينة محلية بالكامل وبمعرفة صفرية، **يستحيل على المطوّر استعادة كلمة المرور المفقودة أو فك تشفير بياناتك**.
-- **الملفات والمواقع الخارجية:** تشغيل ملفات قام المستخدم بتحميلها من الإنترنت، أو التعامل مع مواقع خارجية غير آمنة.
+إذا غيّر إصدار قادم ما يتعامل معه المتصفح من بيانات أو ما يتصل به على الشبكة، أحدّث هذا الملف قبل صدوره وأغيّر التاريخ في أعلاه.
 
-تخضع الشروط القانونية الكاملة لإخلاء الضمان وتحديد المسؤولية لبنود ملف **`LICENSE`** المرفق في هذا المستودع.
-
-## 8. خصوصية الأطفال
-لا يجمع Subarid أي معلومات شخصية من أي مستخدم، بمن في ذلك الأطفال دون سن 13 عاماً (أو سن الموافقة الرقمية المعمول به في بلدك).
-
-## 9. التحديثات والتواصل
-عند إضافة أي ميزة مستقبلية تؤثر على البيانات أو الاتصالات الشبكية، ستُحدَّث هذه الصفحة قبل طرح الإصدار الجديد مع تحديث تاريخ السريان في الأعلى. لأي استفسار يتعلق بالخصوصية أو الأمن السيبراني:
-- **Omar KSA** — `subarid.browser@proton.me`
+للأسئلة: Omar KSA، ‏`subarid.browser@proton.me`
