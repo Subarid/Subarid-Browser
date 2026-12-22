@@ -1,7 +1,7 @@
 # Subarid privacy policy
 
 Effective: December 22, 2026
-Covers: Subarid Browser for Windows, version 1.2.6 and later
+Covers: Subarid Browser for Windows, version 1.2.7 and later
 Developer: Omar KSA, `subarid.browser@proton.me`
 
 Short version: I don't collect anything. There are no accounts, no cloud sync, no analytics and no telemetry server. Your data stays on your PC.
@@ -66,7 +66,7 @@ Questions: Omar KSA, `subarid.browser@proton.me`
 # سياسة الخصوصية في متصفح Subarid
 
 تاريخ السريان: 22 ديسمبر 2026
-تشمل: متصفح Subarid لـ Windows، الإصدار 1.2.6 وما بعده
+تشمل: متصفح Subarid لـ Windows، الإصدار 1.2.7 وما بعده
 المطوّر: Omar KSA، ‏`subarid.browser@proton.me`
 
 باختصار: لا أجمع أي شيء. لا حسابات، ولا مزامنة سحابية، ولا أدوات تحليل، ولا خادم قياس. بياناتك تبقى على جهازك.

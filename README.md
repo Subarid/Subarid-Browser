@@ -2,7 +2,7 @@
 
 A privacy browser for Windows. Your data stays on your PC, and it doesn't touch the network until you open a site.
 
-Version 1.2.6 · Windows 10 and 11 (x64) · Free, closed source · Microsoft Store (I'll add the link once it's published)
+Version 1.2.7 · Windows 10 and 11 (x64) · Free, closed source · Microsoft Store (I'll add the link once it's published)
 
 Made by Omar KSA. Contact: `subarid.browser@proton.me`
 
@@ -44,6 +44,7 @@ Subarid doesn't autofill passwords everywhere. It keeps them in a local vault, `
 
 - Memory comes back quickly when you close tabs. 1-Tab mode suspends everything except the tab you're on, and you can lower VRAM use, which helps a lot when you're gaming.
 - Audio-only mode keeps a stream playing in the background without the video loading your GPU.
+- Downloads show a short notice when they start and when they finish, without getting in your way.
 - 12 languages, with a proper right-to-left Arabic interface.
 - The built-in translator handles single-page apps, tables that update on their own, SVG text, open Shadow DOM and iframes. It leaves model numbers, dates and technical identifiers as they are. Once you translate a page, the tab keeps translating as you browse until you pick Show original.
 
@@ -69,7 +70,7 @@ Security or privacy problems: email me at `subarid.browser@proton.me`. Please do
 
 متصفح لـ Windows يحترم خصوصيتك. بياناتك تبقى على جهازك، ولا يتصل بالإنترنت حتى تفتح موقعاً.
 
-الإصدار 1.2.6 · Windows 10 و11 (x64) · مجاني ومغلق المصدر · على Microsoft Store (أضيف الرابط بعد النشر)
+الإصدار 1.2.7 · Windows 10 و11 (x64) · مجاني ومغلق المصدر · على Microsoft Store (أضيف الرابط بعد النشر)
 
 المطوّر: Omar KSA. للتواصل: `subarid.browser@proton.me`
 
@@ -111,6 +112,7 @@ Subarid لا يملأ كلمات المرور تلقائياً في كل موق�
 
 - الذاكرة ترجع بسرعة عند إغلاق التبويبات. وضع 1-Tab يجمّد كل التبويبات ما عدا الذي أمامك، وتستطيع تقليل استهلاك VRAM، وهذا يفرق كثيراً وقت اللعب.
 - الوضع الصوتي يُبقي البث شغالاً في الخلفية دون أن يحمّل الفيديو على كرت الشاشة.
+- عند التحميل يظهر إشعار قصير حين يبدأ وحين ينتهي، دون أن يقاطعك.
 - 12 لغة، والواجهة العربية من اليمين لليسار كما يجب.
 - المترجم المدمج يتعامل مع تطبيقات الصفحة الواحدة، والجداول التي تتحدث وحدها، ونصوص SVG، وShadow DOM المفتوح، وiframe، ويترك أرقام الموديلات والتواريخ والرموز التقنية كما هي. وإذا ترجمت صفحة يكمل التبويب الترجمة وأنت تتنقل حتى تختار «إظهار الأصل».
 

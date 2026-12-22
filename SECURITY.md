@@ -1,11 +1,11 @@
 # Security
 
 Maintainer: Omar KSA, `subarid.browser@proton.me`
-Supported version: 1.2.6 (Windows x64)
+Supported version: 1.2.7 (Windows x64)
 
 The source is closed, but you don't have to take my word for any of this. You can check it yourself with dumpbin, Process Explorer, TCPView, Wireshark and any SQLite browser.
 
-## What you can check in 1.2.6
+## What you can check in 1.2.7
 
 **Binary hardening.** `dumpbin /HEADERS /LOADCONFIG` on `Subarid.exe` shows all seven:
 
@@ -39,7 +39,7 @@ Subarid protects your browsing and your vault from passive tracking, browser tel
 
 ## Reporting a vulnerability
 
-Please don't open a public issue for it. Email `subarid.browser@proton.me` with the subject `[SECURITY] Subarid 1.2.6 - short summary` and include:
+Please don't open a public issue for it. Email `subarid.browser@proton.me` with the subject `[SECURITY] Subarid 1.2.7 - short summary` and include:
 
 - the version you tested
 - exact steps to reproduce
@@ -53,11 +53,11 @@ I'll reply within 72 hours, work out how serious it is, and agree on a fix timel
 # الأمان
 
 المطوّر: Omar KSA، ‏`subarid.browser@proton.me`
-الإصدار المدعوم: 1.2.6 ‏(Windows x64)
+الإصدار المدعوم: 1.2.7 ‏(Windows x64)
 
 الكود مغلق، لكنك لا تحتاج أن تصدّق كلامي. تستطيع التحقق بنفسك عبر dumpbin وProcess Explorer وTCPView وWireshark وأي برنامج يفتح ملفات SQLite.
 
-## ما تستطيع التحقق منه في 1.2.6
+## ما تستطيع التحقق منه في 1.2.7
 
 **تقسية الملف التنفيذي.** يُظهر `dumpbin /HEADERS /LOADCONFIG` على `Subarid.exe` الحمايات السبع كلها: `HIGHENTROPYVA` و`DYNAMICBASE` و`NXCOMPAT` و`GUARD_CF` و`CETCOMPAT` وEH Continuation، و`DependentLoadFlag = 0x800` الذي يجعل مكتبات DLL تُحمَّل من System32 فقط، لا من مجلد البرنامج ولا من التنزيلات.
 
@@ -83,7 +83,7 @@ Subarid يحمي تصفحك وخزينتك من التتبع، ومن القيا
 
 ## الإبلاغ عن ثغرة
 
-لا تفتح Issue عاماً لها. راسلني على `subarid.browser@proton.me` بعنوان `[SECURITY] Subarid 1.2.6 - ملخص قصير`، واذكر:
+لا تفتح Issue عاماً لها. راسلني على `subarid.browser@proton.me` بعنوان `[SECURITY] Subarid 1.2.7 - ملخص قصير`، واذكر:
 
 - الإصدار الذي جرّبت عليه
 - خطوات إعادة المشكلة بالضبط
