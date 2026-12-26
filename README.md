@@ -12,7 +12,7 @@ There are no downloads here. Subarid is only available from the Microsoft Store,
 
 ## News
 
-**26 December 2026.** Subarid 1.2.7 passed Microsoft's review and is now being published to the Microsoft Store. If the page doesn't open yet, publishing isn't finished, so try again later.
+**26 December 2026.** Subarid 1.2.7 passed Microsoft's review and is now on the Microsoft Store.
 
 **Get it here:** https://apps.microsoft.com/detail/9MSTR68MCRLB
 
@@ -96,7 +96,7 @@ Security or privacy problems: email me at `subarid.browser@proton.me`. Please do
 
 ## الأخبار
 
-**26 ديسمبر 2026.** اجتاز Subarid 1.2.7 فحص مايكروسوفت، وبدأ نشره على Microsoft Store. إذا لم تفتح الصفحة بعد فالنشر لم يكتمل، جرّبوا لاحقاً.
+**26 ديسمبر 2026.** اجتاز Subarid 1.2.7 فحص مايكروسوفت، وصار متوفراً على Microsoft Store.
 
 **رابط التحميل:** https://apps.microsoft.com/detail/9MSTR68MCRLB
 
