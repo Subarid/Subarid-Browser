@@ -10,6 +10,16 @@ This repo is for the docs, the privacy policy and bug reports. The source code i
 
 There are no downloads here. Subarid is only available from the Microsoft Store, so please don't install copies from anywhere else.
 
+## News
+
+**26 December 2026.** Subarid 1.2.7 passed Microsoft's review and is now being published to the Microsoft Store. I'll add the link here when the page opens.
+
+A bigger update, 1.2.8, comes next. If you'd rather start with that one, wait for it:
+
+- English and Arabic pages are translated on your own PC.
+- Gaming Mode puts pages to sleep while a full-screen game runs.
+- Fixes for sites where part of the page was hidden, and for sign-ins that need to open an app.
+
 ![Subarid New Tab page](images/newtab-en.png)
 
 ## Why I made it
@@ -81,6 +91,16 @@ Security or privacy problems: email me at `subarid.browser@proton.me`. Please do
 هذا المستودع للوثائق وسياسة الخصوصية والبلاغات. الكود المصدري ليس هنا.
 
 لا توجد هنا ملفات للتحميل. Subarid متوفر من Microsoft Store فقط، فلا تثبّت نسخة من أي مكان آخر.
+
+## الأخبار
+
+**26 ديسمبر 2026.** اجتاز Subarid 1.2.7 فحص مايكروسوفت، وبدأ نشره على Microsoft Store. أضيف الرابط هنا حين تفتح صفحته.
+
+انتظروا التحديث القادم 1.2.8، وهو أكبر:
+
+- ترجمة الصفحات بين العربية والإنجليزية تتم على جهازك.
+- وضع اللعب يجمّد الصفحات أثناء تشغيل لعبة بملء الشاشة.
+- إصلاح مواقع كان يختفي جزء من محتواها، وتسجيل الدخول الذي يحتاج فتح تطبيق.
 
 ![صفحة التبويب الجديد في Subarid](images/newtab-ar.png)
 
