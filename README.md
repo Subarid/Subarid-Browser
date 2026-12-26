@@ -2,7 +2,7 @@
 
 A privacy browser for Windows. Your data stays on your PC, and it doesn't touch the network until you open a site.
 
-Version 1.2.7 · Windows 10 and 11 (x64) · Free, closed source · Microsoft Store (I'll add the link once it's published)
+Version 1.2.7 · Windows 10 and 11 (x64) · Free, closed source · [Microsoft Store](https://apps.microsoft.com/detail/9MSTR68MCRLB)
 
 Made by Omar KSA. Contact: `subarid.browser@proton.me`
 
@@ -12,9 +12,11 @@ There are no downloads here. Subarid is only available from the Microsoft Store,
 
 ## News
 
-**26 December 2026.** Subarid 1.2.7 passed Microsoft's review and is now being published to the Microsoft Store. I'll add the link here when the page opens.
+**26 December 2026.** Subarid 1.2.7 passed Microsoft's review and is now being published to the Microsoft Store. If the page doesn't open yet, publishing isn't finished, so try again later.
 
-A bigger update, 1.2.8, comes next. If you'd rather start with that one, wait for it:
+**Get it here:** https://apps.microsoft.com/detail/9MSTR68MCRLB
+
+More updates are on the way, so stay tuned. The next one is 1.2.8, and it's a bigger one:
 
 - English and Arabic pages are translated on your own PC.
 - Gaming Mode puts pages to sleep while a full-screen game runs.
@@ -84,7 +86,7 @@ Security or privacy problems: email me at `subarid.browser@proton.me`. Please do
 
 متصفح لـ Windows يحترم خصوصيتك. بياناتك تبقى على جهازك، ولا يتصل بالإنترنت حتى تفتح موقعاً.
 
-الإصدار 1.2.7 · Windows 10 و11 (x64) · مجاني ومغلق المصدر · على Microsoft Store (أضيف الرابط بعد النشر)
+الإصدار 1.2.7 · Windows 10 و11 (x64) · مجاني ومغلق المصدر · [Microsoft Store](https://apps.microsoft.com/detail/9MSTR68MCRLB)
 
 المطوّر: Omar KSA. للتواصل: `subarid.browser@proton.me`
 
@@ -94,9 +96,11 @@ Security or privacy problems: email me at `subarid.browser@proton.me`. Please do
 
 ## الأخبار
 
-**26 ديسمبر 2026.** اجتاز Subarid 1.2.7 فحص مايكروسوفت، وبدأ نشره على Microsoft Store. أضيف الرابط هنا حين تفتح صفحته.
+**26 ديسمبر 2026.** اجتاز Subarid 1.2.7 فحص مايكروسوفت، وبدأ نشره على Microsoft Store. إذا لم تفتح الصفحة بعد فالنشر لم يكتمل، جرّبوا لاحقاً.
 
-انتظروا التحديث القادم 1.2.8، وهو أكبر:
+**رابط التحميل:** https://apps.microsoft.com/detail/9MSTR68MCRLB
+
+وانتظروا التحديثات القادمة. أولها 1.2.8، وهو تحديث أكبر:
 
 - ترجمة الصفحات بين العربية والإنجليزية تتم على جهازك.
 - وضع اللعب يجمّد الصفحات أثناء تشغيل لعبة بملء الشاشة.
