@@ -2,7 +2,7 @@
 
 A privacy browser for Windows. Your data stays on your PC, and it doesn't touch the network until you open a site.
 
-Version 1.2.7 · Windows 10 and 11 (x64) · Free, closed source · [Microsoft Store](https://apps.microsoft.com/detail/9MSTR68MCRLB)
+Version 1.2.8 · Windows 10 and 11 (x64) · Free, closed source · [Microsoft Store](https://apps.microsoft.com/detail/9MSTR68MCRLB)
 
 Made by Omar KSA. Contact: `subarid.browser@proton.me`
 
@@ -12,15 +12,20 @@ There are no downloads here. Subarid is only available from the Microsoft Store,
 
 ## News
 
-**26 December 2026.** Subarid 1.2.7 passed Microsoft's review and is now on the Microsoft Store.
+**27 December 2026.** Subarid 1.2.8 is out on the Microsoft Store.
 
 **Get it here:** https://apps.microsoft.com/detail/9MSTR68MCRLB
 
-More updates are on the way, so stay tuned. The next one is 1.2.8, and it's a bigger one:
+If you already have Subarid, the Store will update it for you. What's new:
 
-- English and Arabic pages are translated on your own PC.
-- Gaming Mode puts pages to sleep while a full-screen game runs.
-- Fixes for sites where part of the page was hidden, and for sign-ins that need to open an app.
+- English and Arabic pages are translated on your own PC. If Google refuses a translation in another language, you get a clear message.
+- Gaming Mode puts pages to sleep while a full-screen game runs and wakes them when you come back.
+- Fixed sites where part of the page was hidden.
+- Fixed sign-ins that need to open an app on your PC. Subarid asks you first.
+
+The download is about 52 MB now, up from about 3 MB. Nearly all of that is the translation files.
+
+**26 December 2026.** Subarid 1.2.7 passed Microsoft's review and became the first version on the Microsoft Store.
 
 ![Subarid New Tab page](images/newtab-en.png)
 
@@ -58,10 +63,12 @@ Subarid doesn't autofill passwords everywhere. It keeps them in a local vault, `
 
 ## Performance and everyday use
 
+- Gaming Mode is on from the start. When a full-screen game covers Subarid, its pages go to sleep and give back memory and VRAM. If Subarid is on your second screen, the page you're looking at stays awake and only the other tabs sleep.
 - Memory comes back quickly when you close tabs. 1-Tab mode suspends everything except the tab you're on, and you can lower VRAM use, which helps a lot when you're gaming.
 - Audio-only mode keeps a stream playing in the background without the video loading your GPU.
 - Downloads show a short notice when they start and when they finish, without getting in your way.
 - 12 languages, with a proper right-to-left Arabic interface.
+- Pages are translated between English and Arabic on your own PC, using Mozilla's open-source Bergamot engine and Firefox translation models. Google handles other languages, and takes over if your PC can't do it or you pick it yourself. Nothing is translated until you ask.
 - The built-in translator handles single-page apps, tables that update on their own, SVG text, open Shadow DOM and iframes. It leaves model numbers, dates and technical identifiers as they are. Once you translate a page, the tab keeps translating as you browse until you pick Show original.
 
 ## Limits
@@ -86,7 +93,7 @@ Security or privacy problems: email me at `subarid.browser@proton.me`. Please do
 
 متصفح لـ Windows يحترم خصوصيتك. بياناتك تبقى على جهازك، ولا يتصل بالإنترنت حتى تفتح موقعاً.
 
-الإصدار 1.2.7 · Windows 10 و11 (x64) · مجاني ومغلق المصدر · [Microsoft Store](https://apps.microsoft.com/detail/9MSTR68MCRLB)
+الإصدار 1.2.8 · Windows 10 و11 (x64) · مجاني ومغلق المصدر · [Microsoft Store](https://apps.microsoft.com/detail/9MSTR68MCRLB)
 
 المطوّر: Omar KSA. للتواصل: `subarid.browser@proton.me`
 
@@ -96,15 +103,20 @@ Security or privacy problems: email me at `subarid.browser@proton.me`. Please do
 
 ## الأخبار
 
-**26 ديسمبر 2026.** اجتاز Subarid 1.2.7 فحص مايكروسوفت، وصار متوفراً على Microsoft Store.
+**27 ديسمبر 2026.** نزل Subarid 1.2.8 على Microsoft Store.
 
 **رابط التحميل:** https://apps.microsoft.com/detail/9MSTR68MCRLB
 
-وانتظروا التحديثات القادمة. أولها 1.2.8، وهو تحديث أكبر:
+إذا كان Subarid عندك، يحدّثه المتجر بنفسه. الجديد:
 
-- ترجمة الصفحات بين العربية والإنجليزية تتم على جهازك.
-- وضع اللعب يجمّد الصفحات أثناء تشغيل لعبة بملء الشاشة.
-- إصلاح مواقع كان يختفي جزء من محتواها، وتسجيل الدخول الذي يحتاج فتح تطبيق.
+- الترجمة بين العربية والإنجليزية صارت تتم على جهازك. وإذا رفض Google ترجمة لغة أخرى تظهر لك رسالة واضحة.
+- وضع اللعب: تنام الصفحات أثناء تشغيل لعبة بملء الشاشة، وتصحو حين ترجع.
+- إصلاح مواقع كان يختفي جزء من محتواها.
+- إصلاح تسجيل الدخول الذي يحتاج فتح تطبيق على جهازك، ويسألك Subarid أولاً.
+
+حجم التحميل صار حوالي 52 ميجا بعد أن كان حوالي 3، وأغلب الزيادة ملفات الترجمة.
+
+**26 ديسمبر 2026.** اجتاز Subarid 1.2.7 فحص مايكروسوفت، وكان أول إصدار على Microsoft Store.
 
 ![صفحة التبويب الجديد في Subarid](images/newtab-ar.png)
 
@@ -142,10 +154,12 @@ Subarid لا يملأ كلمات المرور تلقائياً في كل موق�
 
 ## الأداء والاستخدام اليومي
 
+- وضع اللعب مفعّل من البداية. إذا غطّت لعبة بملء الشاشة نافذة Subarid، تنام صفحاته وتحرّر الذاكرة وVRAM. وإذا كان على شاشتك الثانية، تبقى الصفحة التي أمامك شغالة وتنام بقية التبويبات فقط.
 - الذاكرة ترجع بسرعة عند إغلاق التبويبات. وضع 1-Tab يجمّد كل التبويبات ما عدا الذي أمامك، وتستطيع تقليل استهلاك VRAM، وهذا يفرق كثيراً وقت اللعب.
 - الوضع الصوتي يُبقي البث شغالاً في الخلفية دون أن يحمّل الفيديو على كرت الشاشة.
 - عند التحميل يظهر إشعار قصير حين يبدأ وحين ينتهي، دون أن يقاطعك.
 - 12 لغة، والواجهة العربية من اليمين لليسار كما يجب.
+- الترجمة بين العربية والإنجليزية تتم على جهازك، بمحرك Bergamot المفتوح المصدر من Mozilla ونماذج ترجمة Firefox. أما Google فللغات الأخرى، أو إذا تعذرت الترجمة على الجهاز، أو إذا اخترته بنفسك. ولا يُترجم شيء إلا حين تطلب.
 - المترجم المدمج يتعامل مع تطبيقات الصفحة الواحدة، والجداول التي تتحدث وحدها، ونصوص SVG، وShadow DOM المفتوح، وiframe، ويترك أرقام الموديلات والتواريخ والرموز التقنية كما هي. وإذا ترجمت صفحة يكمل التبويب الترجمة وأنت تتنقل حتى تختار «إظهار الأصل».
 
 ## حدود الحماية
