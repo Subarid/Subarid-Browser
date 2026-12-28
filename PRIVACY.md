@@ -1,6 +1,6 @@
 # Subarid privacy policy
 
-Effective: December 27, 2026
+Effective: December 28, 2026
 Covers: Subarid Browser for Windows, version 1.2.8 and later
 Developer: Omar KSA, `subarid.browser@proton.me`
 
@@ -16,6 +16,7 @@ Nothing about you reaches me: not your history, bookmarks, tabs, downloads, sear
 - WebView2's cloud reputation lookups are off (`IsReputationCheckingRequired = FALSE`). Crash reports stay local and have nowhere to upload to (`IsCustomCrashReportingEnabled = TRUE`).
 - If you turn on oDoH (Oblivious DNS-over-HTTPS), nothing happens until your first real lookup. Then Subarid fetches the target's HPKE config from `odoh.cloudflare-dns.com` and sends encrypted RFC 9230 queries through the relay `odoh-relay.edgecompute.app`. The target never sees your IP, and the relay never sees what you looked up. You can change both under Settings > Privacy > Advanced.
 - When you open a site or search, the request goes straight to that site or search engine, and their privacy policies apply.
+- Side sites (from version 1.3.0) are sites you add to the column beside the page. While the column is showing, the ones you left open load when Subarid starts and stay connected, like an open tab. Close them there or hide the column and they stop. The two widgets that come with Subarid, Desert Journal and Downloads, are drawn by the app and connect to nothing.
 - Translation runs only when you choose it. After that, the tab keeps translating the pages you open in it until you pick Show original. Translating a selection works by the same rules.
   - Between English and Arabic, the translation happens on your PC with files that come with Subarid, and the text isn't sent to a translation service.
   - The text goes to Google (`translate.googleapis.com`) in three cases: the page is in another language or you translate into another language, your PC couldn't do the translation, or you picked Google yourself. In the second case Subarid switches to Google without asking again.
@@ -26,7 +27,7 @@ Nothing about you reaches me: not your history, bookmarks, tabs, downloads, sear
 Everything lives in `%LOCALAPPDATA%\Subarid`, or in the app's own package data folder if you installed from the Microsoft Store.
 
 - Passwords: an encrypted SQLite file, `vault.db`. The key comes from your master password through Argon2id and is also sealed to this PC with Windows DPAPI (plus the TPM if you have one). It opens only when you unlock it, and unlocked data is wiped from memory when you close the browser. After 3 wrong passwords in a row you wait 2, then 5, then 15 seconds. CSV imports cap each field at 8 KB, and Subarid can overwrite (shred) the source CSV right after the import.
-- Bookmarks, settings, profiles and history: local database and config files, nowhere else.
+- Bookmarks, side sites, settings, profiles and history: local database and config files, nowhere else.
 - Translation files: the English and Arabic models are installed with the app. They're the same for everyone and hold nothing about you.
 - InPrivate: nothing from a private window stays in your main profile after you close it.
 
@@ -68,7 +69,7 @@ Questions: Omar KSA, `subarid.browser@proton.me`
 
 # سياسة الخصوصية في متصفح Subarid
 
-تاريخ السريان: 27 ديسمبر 2026
+تاريخ السريان: 28 ديسمبر 2026
 تشمل: متصفح Subarid لـ Windows، الإصدار 1.2.8 وما بعده
 المطوّر: Omar KSA، ‏`subarid.browser@proton.me`
 
@@ -84,6 +85,7 @@ Questions: Omar KSA, `subarid.browser@proton.me`
 - فحص السمعة السحابي في WebView2 مطفأ (`IsReputationCheckingRequired = FALSE`)، وتقارير الأعطال تبقى على جهازك ولا يوجد مكان ترفع إليه (`IsCustomCrashReportingEnabled = TRUE`).
 - إذا فعّلت oDoH فلا يعمل شيء حتى أول بحث فعلي عن عنوان موقع. عندها يجلب Subarid إعدادات التشفير من `odoh.cloudflare-dns.com` ويرسل استعلامات DNS مشفرة (RFC 9230) عبر المرحّل `odoh-relay.edgecompute.app`. الخادم الهدف لا يرى عنوان IP الخاص بك، والمرحّل لا يرى ما تبحث عنه. وتستطيع تغيير العنوانين من الإعدادات > الخصوصية > خيارات متقدمة.
 - حين تفتح موقعاً أو تبحث، يذهب الطلب مباشرة إلى ذلك الموقع أو محرك البحث، وتنطبق عليه سياسة خصوصيته.
+- المواقع الجانبية (من الإصدار 1.3.0) مواقع تضيفها أنت إلى العمود بجانب الصفحة. ما دام العمود ظاهراً، تُحمَّل المواقع التي تركتها مفتوحة فيه عند تشغيل Subarid وتبقى متصلة مثل أي تبويب مفتوح. أغلقها هناك أو أخفِ العمود فتتوقف. أما الويدجتان الجاهزتان، دفتر الصحراء والتنزيلات، فيرسمهما المتصفح نفسه ولا تتصلان بشيء.
 - الترجمة لا تعمل إلا حين تختارها. بعدها يكمل التبويب ترجمة الصفحات التي تفتحها فيه حتى تختار «إظهار الأصل». وترجمة النص المحدد تمشي على القواعد نفسها.
   - بين العربية والإنجليزية تتم الترجمة على جهازك بملفات تأتي مع Subarid، ولا يُرسل النص إلى خدمة ترجمة.
   - يذهب النص إلى Google ‏(`translate.googleapis.com`) في ثلاث حالات: إذا كانت الصفحة بلغة أخرى أو كنت تترجم إلى لغة أخرى، أو إذا تعذرت الترجمة على جهازك، أو إذا اخترت Google بنفسك. وفي الحالة الثانية ينتقل Subarid إلى Google دون أن يسألك مرة أخرى.
@@ -94,7 +96,7 @@ Questions: Omar KSA, `subarid.browser@proton.me`
 كل شيء في `%LOCALAPPDATA%\Subarid`، أو في مجلد بيانات الحزمة الخاص بالتطبيق إذا ثبّته من Microsoft Store.
 
 - كلمات المرور: ملف SQLite مشفر اسمه `vault.db`. المفتاح مشتق من كلمة مرورك الرئيسية بخوارزمية Argon2id، ومقفل أيضاً على هذا الجهاز عبر DPAPI في Windows (ومعه TPM إن وُجد). لا تُفتح الخزينة إلا حين تفتحها أنت، وما فُتح منها يُمسح من الذاكرة عند إغلاق المتصفح. بعد 3 محاولات خاطئة متتالية تنتظر ثانيتين، ثم 5، ثم 15 ثانية. وعند الاستيراد من CSV يكون كل حقل بحد أقصى 8 KB، ويستطيع Subarid الكتابة فوق ملف CSV الأصلي (تمزيقه) بعد الاستيراد مباشرة.
-- المفضلة والإعدادات والملفات الشخصية والسجل: في قواعد بيانات وملفات إعدادات على جهازك، ولا مكان غيره.
+- المفضلة والمواقع الجانبية والإعدادات والملفات الشخصية والسجل: في قواعد بيانات وملفات إعدادات على جهازك، ولا مكان غيره.
 - ملفات الترجمة: نماذج العربية والإنجليزية تُثبَّت مع التطبيق. هي نفسها عند الجميع، ولا تحتوي شيئاً عنك.
 - التصفح الخاص (InPrivate): لا يبقى شيء من النافذة الخاصة في ملفك الرئيسي بعد إغلاقها.
 
