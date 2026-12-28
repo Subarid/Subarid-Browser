@@ -2,7 +2,7 @@
 
 A privacy browser for Windows. Your data stays on your PC, and it doesn't touch the network until you open a site.
 
-Version 1.2.8 · Windows 10 and 11 (x64) · Free, closed source · [Microsoft Store](https://apps.microsoft.com/detail/9MSTR68MCRLB)
+Version 1.3.0 · Windows 10 and 11 (x64) · Free, closed source · [Microsoft Store](https://apps.microsoft.com/detail/9MSTR68MCRLB)
 
 Made by Omar KSA. Contact: `subarid.browser@proton.me`
 
@@ -12,7 +12,11 @@ There are no downloads here. Subarid is only available from the Microsoft Store,
 
 ## News
 
-**28 December 2026.** Subarid 1.3.0 is with Microsoft for review. If you have Subarid, the Store will update it once it passes. What's coming:
+**28 December 2026.** Subarid 1.3.0 is out on the Microsoft Store.
+
+**Get it here:** https://apps.microsoft.com/detail/9MSTR68MCRLB
+
+If you already have Subarid, the Store will update it for you. What's new:
 
 - Side sites: your stocks, a video or the news sit next to the page as small live widgets. Click one and it grows into the full site. The page is never covered, and the button beside the menu hides the column.
 - Press + and type a site's name or any address to add it. Typing sends nothing anywhere.
@@ -24,18 +28,14 @@ There are no downloads here. Subarid is only available from the Microsoft Store,
 
 ![Side sites next to a page](images/side-sites-en.png)
 
-**27 December 2026.** Subarid 1.2.8 is out on the Microsoft Store.
-
-**Get it here:** https://apps.microsoft.com/detail/9MSTR68MCRLB
-
-If you already have Subarid, the Store will update it for you. What's new:
+**27 December 2026.** Subarid 1.2.8 came out on the Microsoft Store:
 
 - English and Arabic pages are translated on your own PC. If Google refuses a translation in another language, you get a clear message.
 - Gaming Mode puts pages to sleep while a full-screen game runs and wakes them when you come back.
 - Fixed sites where part of the page was hidden.
 - Fixed sign-ins that need to open an app on your PC. Subarid asks you first.
 
-The download is about 52 MB now, up from about 3 MB. Nearly all of that is the translation files.
+The download grew to about 52 MB, up from about 3 MB. Nearly all of that is the translation files.
 
 **26 December 2026.** Subarid 1.2.7 passed Microsoft's review and became the first version on the Microsoft Store.
 
@@ -105,7 +105,7 @@ Security or privacy problems: email me at `subarid.browser@proton.me`. Please do
 
 متصفح لـ Windows يحترم خصوصيتك. بياناتك تبقى على جهازك، ولا يتصل بالإنترنت حتى تفتح موقعاً.
 
-الإصدار 1.2.8 · Windows 10 و11 (x64) · مجاني ومغلق المصدر · [Microsoft Store](https://apps.microsoft.com/detail/9MSTR68MCRLB)
+الإصدار 1.3.0 · Windows 10 و11 (x64) · مجاني ومغلق المصدر · [Microsoft Store](https://apps.microsoft.com/detail/9MSTR68MCRLB)
 
 المطوّر: Omar KSA. للتواصل: `subarid.browser@proton.me`
 
@@ -115,7 +115,11 @@ Security or privacy problems: email me at `subarid.browser@proton.me`. Please do
 
 ## الأخبار
 
-**28 ديسمبر 2026.** Subarid 1.3.0 الآن عند مايكروسوفت للمراجعة. إذا كان Subarid عندك، يحدّثه المتجر بنفسه بعد الموافقة. القادم فيه:
+**28 ديسمبر 2026.** نزل Subarid 1.3.0 على Microsoft Store.
+
+**رابط التحميل:** https://apps.microsoft.com/detail/9MSTR68MCRLB
+
+إذا كان Subarid عندك، يحدّثه المتجر بنفسه. الجديد:
 
 - المواقع الجانبية: الأسهم أو مقطع فيديو أو الأخبار بجانب الصفحة في ويدجت صغيرة حيّة. اضغط على واحدة فتكبر وتصير الموقع كاملاً. لا تغطي الصفحة أبداً، والزر الذي بجانب القائمة يخفي العمود.
 - اضغط + واكتب اسم الموقع أو عنوانه لتضيفه. لا يُرسل شيء مما تكتبه إلى أي جهة.
@@ -127,11 +131,7 @@ Security or privacy problems: email me at `subarid.browser@proton.me`. Please do
 
 ![المواقع الجانبية بجانب الصفحة](images/side-sites-ar.png)
 
-**27 ديسمبر 2026.** نزل Subarid 1.2.8 على Microsoft Store.
-
-**رابط التحميل:** https://apps.microsoft.com/detail/9MSTR68MCRLB
-
-إذا كان Subarid عندك، يحدّثه المتجر بنفسه. الجديد:
+**27 ديسمبر 2026.** نزل Subarid 1.2.8 على Microsoft Store، وكان الجديد فيه:
 
 - الترجمة بين العربية والإنجليزية صارت تتم على جهازك. وإذا رفض Google ترجمة لغة أخرى تظهر لك رسالة واضحة.
 - وضع اللعب: تنام الصفحات أثناء تشغيل لعبة بملء الشاشة، وتصحو حين ترجع.
