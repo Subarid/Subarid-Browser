@@ -12,6 +12,18 @@ There are no downloads here. Subarid is only available from the Microsoft Store,
 
 ## News
 
+**28 December 2026.** Subarid 1.3.0 is with Microsoft for review. If you have Subarid, the Store will update it once it passes. What's coming:
+
+- Side sites: your stocks, a video or the news sit next to the page as small live widgets. Click one and it grows into the full site. The page is never covered, and the button beside the menu hides the column.
+- Press + and type a site's name or any address to add it. Typing sends nothing anywhere.
+- Desert Journal: a short desert story every day, under dunes that follow the time on your PC. It works offline.
+- The downloads widget fills with sand as a file comes in.
+- Drag bookmarks on the bar to put them in the order you want.
+- You can see a page opening: a small sun rises in the tab.
+- Fixed: the first page of a new tab now gets fingerprint protection from the start.
+
+![Side sites next to a page](images/side-sites-en.png)
+
 **27 December 2026.** Subarid 1.2.8 is out on the Microsoft Store.
 
 **Get it here:** https://apps.microsoft.com/detail/9MSTR68MCRLB
@@ -37,7 +49,7 @@ Subarid is written in C++ on top of Microsoft Edge WebView2, with most of the ex
 
 ## Privacy
 
-- Leave it idle, open a local `.html` file or a `127.0.0.1` page, and neither `Subarid.exe` nor its `msedgewebview2.exe` processes open a single outbound connection.
+- Leave it idle, open a local `.html` file or a `127.0.0.1` page, and neither `Subarid.exe` nor its `msedgewebview2.exe` processes open a single outbound connection. From 1.3.0, sites you add to the side column yourself do connect, for as long as you keep them open there.
 - WebView2's cloud reputation checks are off (`IsReputationCheckingRequired = FALSE`). Crash reports stay on your disk and are never uploaded (`IsCustomCrashReportingEnabled = TRUE`).
 - If you turn on oDoH (Oblivious DNS-over-HTTPS), it starts with your first real lookup, not at launch.
 - Ads, trackers and popups are blocked, and WebView2 tracking prevention is set to Balanced. Third-party cookies and storage are kept separate per site. WebRTC doesn't leak your local IP, and Canvas, Audio and WebGL fingerprints change every session.
@@ -103,6 +115,18 @@ Security or privacy problems: email me at `subarid.browser@proton.me`. Please do
 
 ## الأخبار
 
+**28 ديسمبر 2026.** Subarid 1.3.0 الآن عند مايكروسوفت للمراجعة. إذا كان Subarid عندك، يحدّثه المتجر بنفسه بعد الموافقة. القادم فيه:
+
+- المواقع الجانبية: الأسهم أو مقطع فيديو أو الأخبار بجانب الصفحة في ويدجت صغيرة حيّة. اضغط على واحدة فتكبر وتصير الموقع كاملاً. لا تغطي الصفحة أبداً، والزر الذي بجانب القائمة يخفي العمود.
+- اضغط + واكتب اسم الموقع أو عنوانه لتضيفه. لا يُرسل شيء مما تكتبه إلى أي جهة.
+- دفتر الصحراء: قصة قصيرة كل يوم، فوقها كثبان يتغير ضوؤها مع وقت جهازك. يعمل بلا إنترنت.
+- ويدجت التنزيلات يمتلئ بالرمل مع تقدّم الملف.
+- رتّب إشاراتك المرجعية بسحبها على الشريط.
+- صار واضحاً أن الصفحة تفتح: شمس صغيرة تشرق في التبويب.
+- إصلاح: أول صفحة في التبويب الجديد صارت محمية من تتبّع البصمة من بدايتها.
+
+![المواقع الجانبية بجانب الصفحة](images/side-sites-ar.png)
+
 **27 ديسمبر 2026.** نزل Subarid 1.2.8 على Microsoft Store.
 
 **رابط التحميل:** https://apps.microsoft.com/detail/9MSTR68MCRLB
@@ -128,7 +152,7 @@ Subarid مكتوب بـ C++ فوق Microsoft Edge WebView2، وأغلب الإض
 
 ## الخصوصية
 
-- إذا تركته بلا تصفح، أو فتحت ملف `.html` محلياً أو صفحة على `127.0.0.1`، فلا يفتح `Subarid.exe` ولا عمليات `msedgewebview2.exe` التابعة له أي اتصال خارجي.
+- إذا تركته بلا تصفح، أو فتحت ملف `.html` محلياً أو صفحة على `127.0.0.1`، فلا يفتح `Subarid.exe` ولا عمليات `msedgewebview2.exe` التابعة له أي اتصال خارجي. ومن الإصدار 1.3.0، المواقع التي تضيفها بنفسك إلى العمود الجانبي تتصل ما دمت تتركها مفتوحة فيه.
 - فحص السمعة السحابي في WebView2 مطفأ (`IsReputationCheckingRequired = FALSE`)، وتقارير الأعطال تبقى على قرصك ولا تُرفع لأي مكان (`IsCustomCrashReportingEnabled = TRUE`).
 - إذا فعّلت oDoH فإنه يبدأ مع أول بحث فعلي عن عنوان موقع، لا عند تشغيل المتصفح.
 - الإعلانات والمتعقبات والنوافذ المنبثقة محجوبة، ومنع التتبع في WebView2 على مستوى Balanced. كوكيز وتخزين الطرف الثالث منفصلة لكل موقع، وWebRTC لا يكشف عنوانك المحلي، وبصمات Canvas وAudio وWebGL تتغير مع كل جلسة.
