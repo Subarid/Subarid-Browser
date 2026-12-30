@@ -1,6 +1,6 @@
 # Subarid privacy policy
 
-Effective: December 28, 2026
+Effective: December 30, 2026
 Covers: Subarid Browser for Windows, version 1.2.8 and later
 Developer: Omar KSA, `subarid.browser@proton.me`
 
@@ -12,7 +12,7 @@ Nothing about you reaches me: not your history, bookmarks, tabs, downloads, sear
 
 ## What goes over the network
 
-- When it's idle, it's silent. Starting Subarid without opening a website, or viewing local `.html` files or `127.0.0.1` pages, makes no outbound connections from `Subarid.exe` or its `msedgewebview2.exe` processes.
+- When it's idle, it's silent. Starting Subarid without opening a website, or viewing local `.html` files or `127.0.0.1` pages, makes no outbound connections from `Subarid.exe` or its `msedgewebview2.exe` processes. Versions up to 1.3.0 had an exception I missed: on a PC set to Google or Cloudflare DNS, the web engine connected to that DNS service at startup. The sites you opened were not sent there. 1.3.1 fixes it.
 - WebView2's cloud reputation lookups are off (`IsReputationCheckingRequired = FALSE`). Crash reports stay local and have nowhere to upload to (`IsCustomCrashReportingEnabled = TRUE`).
 - If you turn on oDoH (Oblivious DNS-over-HTTPS), nothing happens until your first real lookup. Then Subarid fetches the target's HPKE config from `odoh.cloudflare-dns.com` and sends encrypted RFC 9230 queries through the relay `odoh-relay.edgecompute.app`. The target never sees your IP, and the relay never sees what you looked up. You can change both under Settings > Privacy > Advanced.
 - When you open a site or search, the request goes straight to that site or search engine, and their privacy policies apply.
@@ -69,7 +69,7 @@ Questions: Omar KSA, `subarid.browser@proton.me`
 
 # سياسة الخصوصية في متصفح Subarid
 
-تاريخ السريان: 28 ديسمبر 2026
+تاريخ السريان: 30 ديسمبر 2026
 تشمل: متصفح Subarid لـ Windows، الإصدار 1.2.8 وما بعده
 المطوّر: Omar KSA، ‏`subarid.browser@proton.me`
 
@@ -81,7 +81,7 @@ Questions: Omar KSA, `subarid.browser@proton.me`
 
 ## ما يخرج على الشبكة
 
-- وهو خامل لا يتصل بشيء. تشغيل Subarid دون فتح موقع، أو فتح ملفات `.html` محلية أو صفحات على `127.0.0.1`، لا يفتح أي اتصال خارجي من `Subarid.exe` ولا من عمليات `msedgewebview2.exe` التابعة له.
+- وهو خامل لا يتصل بشيء. تشغيل Subarid دون فتح موقع، أو فتح ملفات `.html` محلية أو صفحات على `127.0.0.1`، لا يفتح أي اتصال خارجي من `Subarid.exe` ولا من عمليات `msedgewebview2.exe` التابعة له. وفي الإصدارات حتى 1.3.0 كان هناك استثناء لم أنتبه له: على جهاز يستخدم DNS من Google أو Cloudflare كان محرك الصفحات يتصل بتلك الخدمة عند التشغيل. المواقع التي تفتحها لم تُرسل إليها. وأصلحته في 1.3.1.
 - فحص السمعة السحابي في WebView2 مطفأ (`IsReputationCheckingRequired = FALSE`)، وتقارير الأعطال تبقى على جهازك ولا يوجد مكان ترفع إليه (`IsCustomCrashReportingEnabled = TRUE`).
 - إذا فعّلت oDoH فلا يعمل شيء حتى أول بحث فعلي عن عنوان موقع. عندها يجلب Subarid إعدادات التشفير من `odoh.cloudflare-dns.com` ويرسل استعلامات DNS مشفرة (RFC 9230) عبر المرحّل `odoh-relay.edgecompute.app`. الخادم الهدف لا يرى عنوان IP الخاص بك، والمرحّل لا يرى ما تبحث عنه. وتستطيع تغيير العنوانين من الإعدادات > الخصوصية > خيارات متقدمة.
 - حين تفتح موقعاً أو تبحث، يذهب الطلب مباشرة إلى ذلك الموقع أو محرك البحث، وتنطبق عليه سياسة خصوصيته.

@@ -2,7 +2,7 @@
 
 A privacy browser for Windows. Your data stays on your PC, and it doesn't touch the network until you open a site.
 
-Version 1.3.0 · Windows 10 and 11 (x64) · Free, closed source · [Microsoft Store](https://apps.microsoft.com/detail/9MSTR68MCRLB)
+Version 1.3.1 · Windows 10 and 11 (x64) · Free, closed source · [Microsoft Store](https://apps.microsoft.com/detail/9MSTR68MCRLB)
 
 Made by Omar KSA. Contact: `subarid.browser@proton.me`
 
@@ -12,11 +12,24 @@ There are no downloads here. Subarid is only available from the Microsoft Store,
 
 ## News
 
-**28 December 2026.** Subarid 1.3.0 is out on the Microsoft Store.
+**30 December 2026.** Subarid 1.3.1 is out on the Microsoft Store. You'll find it there as Subarid Browser.
 
 **Get it here:** https://apps.microsoft.com/detail/9MSTR68MCRLB
 
 If you already have Subarid, the Store will update it for you. What's new:
+
+- Move your widgets: hold one, drag it where you want it, and the others make room. Your order is kept.
+- Fixed: if your PC uses Google or Cloudflare DNS, the web engine contacted that DNS service at startup, before you opened any site. The sites you opened were not sent there. From 1.3.1 it no longer connects.
+
+![Moving a widget](images/side-sites-move-en.png)
+
+I also took one memory reading on my own PC. Subarid was using 258.6 MB and another browser 1,189.0 MB. They did not have the same sites open, so take it as one reading, not a benchmark.
+
+![Memory each browser was using](images/memory-en.png)
+
+![The Task Manager picture](images/task-manager-en.png)
+
+**28 December 2026.** Subarid 1.3.0 came out on the Microsoft Store:
 
 - Side sites: your stocks, a video or the news sit next to the page as small live widgets. Click one and it grows into the full site. The page is never covered, and the button beside the menu hides the column.
 - Press + and type a site's name or any address to add it. Typing sends nothing anywhere.
@@ -105,7 +118,7 @@ Security or privacy problems: email me at `subarid.browser@proton.me`. Please do
 
 متصفح لـ Windows يحترم خصوصيتك. بياناتك تبقى على جهازك، ولا يتصل بالإنترنت حتى تفتح موقعاً.
 
-الإصدار 1.3.0 · Windows 10 و11 (x64) · مجاني ومغلق المصدر · [Microsoft Store](https://apps.microsoft.com/detail/9MSTR68MCRLB)
+الإصدار 1.3.1 · Windows 10 و11 (x64) · مجاني ومغلق المصدر · [Microsoft Store](https://apps.microsoft.com/detail/9MSTR68MCRLB)
 
 المطوّر: Omar KSA. للتواصل: `subarid.browser@proton.me`
 
@@ -115,11 +128,24 @@ Security or privacy problems: email me at `subarid.browser@proton.me`. Please do
 
 ## الأخبار
 
-**28 ديسمبر 2026.** نزل Subarid 1.3.0 على Microsoft Store.
+**30 ديسمبر 2026.** نزل Subarid 1.3.1 على Microsoft Store، واسمه هناك صار Subarid Browser.
 
 **رابط التحميل:** https://apps.microsoft.com/detail/9MSTR68MCRLB
 
 إذا كان Subarid عندك، يحدّثه المتجر بنفسه. الجديد:
+
+- رتّب الويدجات بنفسك: اضغط على أي ويدجت مع الاستمرار واسحبه لمكانه، والباقي يفسح له. ويبقى ترتيبك محفوظاً.
+- إصلاح: إذا كان جهازك يستخدم DNS من Google أو Cloudflare، كان محرك الصفحات يتصل بتلك الخدمة عند التشغيل قبل أن تفتح أي موقع. المواقع التي تفتحها لم تُرسل إليها. ومن 1.3.1 توقف هذا الاتصال.
+
+![تحريك ويدجت](images/side-sites-move-ar.png)
+
+وأخذت قراءة واحدة للذاكرة من جهازي: Subarid كان يأخذ 258.6 ميجا، ومتصفح آخر 1,189.0 ميجا. المواقع المفتوحة لم تكن نفسها في الاثنين، فهي قراءة واحدة وليست اختباراً كاملاً.
+
+![كم أخذ كل متصفح من الذاكرة](images/memory-ar.png)
+
+![صورة مدير المهام](images/task-manager-ar.png)
+
+**28 ديسمبر 2026.** نزل Subarid 1.3.0 على Microsoft Store، وكان الجديد فيه:
 
 - المواقع الجانبية: الأسهم أو مقطع فيديو أو الأخبار بجانب الصفحة في ويدجت صغيرة حيّة. اضغط على واحدة فتكبر وتصير الموقع كاملاً. لا تغطي الصفحة أبداً، والزر الذي بجانب القائمة يخفي العمود.
 - اضغط + واكتب اسم الموقع أو عنوانه لتضيفه. لا يُرسل شيء مما تكتبه إلى أي جهة.
